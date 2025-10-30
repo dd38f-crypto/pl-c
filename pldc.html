@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Pháp Luật Đại Cương - 500 Câu hỏi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #333;
+        }
+        #setup-container {
+            text-align: center;
+            padding: 20px;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        #quiz-container {
+            display: none;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .options label:hover {
+            background-color: #f8f9fa;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            display: inline-block;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        #start-btn {
+            background: #007bff;
+        }
+        #start-btn:hover {
+            background: #0056b3;
+        }
+        #submit-btn {
+            display: block;
+            margin: 30px auto 0;
+            background-color: #28a745;
+            font-size: 18px;
+            padding: 15px 30px;
+        }
+        #submit-btn:hover {
+            background-color: #218838;
+        }
+        #results-container {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+            border: 1px solid;
+        }
+        /* Classes áp dụng sau khi nộp bài */
+        .correct {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+        }
+        .correct-answer-indicator {
+            font-weight: bold;
+            color: #155724;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #c3e6cb;
+        }
+        select {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ôn tập Kiểm tra Giữa kỳ Pháp Luật Đại Cương</h1>
+
+        <div id="setup-container">
+            <label for="quiz-select">Chọn Bộ đề muốn ôn tập:</label>
+            <select id="quiz-select"></select>
+            <button id="start-btn">Bắt đầu làm bài</button>
+        </div>
+
+        <div id="results-container"></div>
+
+        <div id="quiz-container">
+            <h2 id="quiz-title"></h2>
+            <div id="questions-list"></div>
+            <button id="submit-btn">Nộp bài và Xem kết quả</button>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu 500 câu hỏi được nhúng trực tiếp vào đây
+        // Dữ liệu được cấu trúc theo: Tên bộ đề -> Mảng các câu hỏi (gồm câu hỏi, các lựa chọn A, B, C, D và đáp án đúng)
+        const quizData = {
+            "BỘ ĐỀ 1: BÀI 1 - NHÀ NƯỚC": [
+                { question: "Theo tài liệu, Nhà nước là một tổ chức quyền lực, chính trị xuất hiện trong các xã hội có đặc điểm nào?", options: ["Xã hội cộng sản nguyên thủy.", "Xã hội có giai cấp.", "Mọi xã hội loài người từ khi hình thành.", "Xã hội dựa trên thị tộc, bộ lạc."], answer: "B" },
+                { question: "Nhiều tài liệu cho rằng, các nhà nước đầu tiên bắt đầu xuất hiện từ chế độ nào?", options: ["Chế độ phong kiến.", "Chế độ tư bản chủ nghĩa.", "Chế độ chiếm hữu nô lệ.", "Chế độ cộng sản nguyên thủy."], answer: "C" },
+                { question: "Ở góc độ lý luận, khái niệm “Nhà nước” (state) có sự phân biệt với các khái niệm nào sau đây?", options: ["Quyền lực chính trị và bộ máy cưỡng chế.", "Giai cấp thống trị và giai cấp bị trị.", "Chính phủ (government), đất nước (country), quốc gia (nation).", "Lập pháp, hành pháp và tư pháp."], answer: "C" },
+                { question: "Mỗi Nhà nước luôn gắn với yếu tố nào sau đây?", options: ["Một chế độ kinh tế duy nhất.", "Một chế độ chính trị riêng, có pháp luật và bộ máy tổ chức thực thi pháp luật.", "Một tôn giáo chính thống duy nhất.", "Một ngôn ngữ chung duy nhất."], answer: "B" },
+                { question: "Theo quan điểm của chủ nghĩa Mác – Lê-nin ở Việt Nam, Nhà nước là một tổ chức đặc biệt của quyền lực nào?", options: ["Quyền lực kinh tế.", "Quyền lực xã hội.", "Quyền lực chính trị.", "Quyền lực tôn giáo."], answer: "C" },
+                { question: "Theo quan điểm Mác – Lê-nin, mục đích của Nhà nước là duy trì trật tự xã hội và bảo vệ địa vị của ai?", options: ["Toàn thể nhân dân lao động.", "Giai cấp thống trị.", "Tầng lớp trí thức.", "Các tổ chức xã hội."], answer: "B" },
+                { question: "Đặc trưng nào cho thấy Nhà nước có khả năng áp đặt chung cho mọi chủ thể trong xã hội?", options: ["Nhà nước thực hiện thu thuế bắt buộc.", "Nhà nước có chủ quyền quốc gia.", "Nhà nước đại diện cho toàn xã hội thực hiện quyền lực công cộng.", "Nhà nước ban hành pháp luật."], answer: "C" },
+                { question: "Quyền lực nhà nước có được nhờ khả năng kiểm soát về các mặt nào của giai cấp thống trị?", options: ["Văn hóa, xã hội và đạo đức.", "Kinh tế, chính trị và tư tưởng.", "Quân sự và ngoại giao.", "Tôn giáo và tập quán."], answer: "B" },
+                { question: "Khác với tổ chức thị tộc, bộ lạc, quyền quản lý của Nhà nước đối với dân cư được xác định dựa theo yếu tố nào?", options: ["Quan hệ huyết thống.", "Lãnh thổ.", "Giai cấp và dân tộc.", "Tôn giáo và nghề nghiệp."], answer: "B" },
+                { question: "Việc Nhà nước tiến hành phân chia lãnh thổ thành các đơn vị hành chính các cấp nhằm mục đích gì?", options: ["Để đảm bảo hiệu quả quản lý và cân đối các nguồn lực.", "Để phân biệt dân cư theo huyết thống.", "Để duy trì các đặc điểm riêng về tôn giáo.", "Để hạn chế quyền lực của trung ương."], answer: "A" },
+                { question: "Chủ quyền quốc gia thể hiện ở khả năng nào của Nhà nước?", options: ["Khả năng can thiệp vào công việc nội bộ của quốc gia khác.", "Khả năng tự định đoạt các vấn đề trong phạm vi lãnh thổ quốc gia mà không chịu sự chi phối từ bên ngoài.", "Khả năng thu thuế từ công dân nước ngoài.", "Khả năng ban hành pháp luật áp dụng trên toàn thế giới."], answer: "B" },
+                { question: "Theo Điều 1 Hiến pháp 2013, phạm vi lãnh thổ thực hiện chủ quyền của Việt Nam bao gồm?", options: ["Đất liền và vùng biển.", "Đất liền, hải đảo, vùng biển và vùng trời.", "Các tỉnh, thành phố trực thuộc trung ương.", "Đất liền và hải đảo."], answer: "B" },
+                { question: "Theo quan điểm của pháp luật quốc tế, các nhà nước cần điều kiện gì để tham gia chủ động và hiệu quả vào các mối quan hệ quốc tế?", options: ["Có nền kinh tế phát triển mạnh.", "Có quân đội hùng hậu.", "Được sự công nhận của cộng đồng quốc tế về chủ quyền quốc gia.", "Là thành viên của Liên Hợp Quốc."], answer: "C" },
+                { question: "Công cụ quan trọng nhất để nhà nước quản lý xã hội là gì?", options: ["Đạo đức.", "Pháp luật.", "Tập quán.", "Tôn giáo."], answer: "B" },
+                { question: "Việc Nhà nước ban hành pháp luật giúp định hướng được con đường, xu hướng phát triển của đất nước phù hợp với ý chí của ai?", options: ["Toàn thể nhân dân.", "Giai cấp thống trị.", "Các tổ chức quốc tế.", "Các lực lượng đối lập."], answer: "B" },
+                { question: "Nguồn thu quan trọng giúp Nhà nước có tài chính để duy trì hoạt động là gì?", options: ["Các khoản quyên góp tự nguyện.", "Thuế bắt buộc.", "Viện trợ nước ngoài.", "Lợi nhuận kinh doanh."], answer: "B" },
+                { question: "Theo Điều 47 Hiến pháp năm 2013, nghĩa vụ nộp thuế thuộc về ai?", options: ["Chỉ các tổ chức kinh tế.", "Chỉ công dân Việt Nam.", "Mọi người.", "Chỉ người có thu nhập cao."], answer: "C" },
+                { question: "Học thuyết nào giải thích sự xuất hiện của Nhà nước mang tính duy tâm, do lực lượng siêu nhiên tạo ra?", options: ["Thuyết Khế ước xã hội.", "Thuyết gia trưởng.", "Thuyết thần quyền.", "Học thuyết Mác – Lê-nin."], answer: "C" },
+                { question: "Theo thuyết thần quyền, người đứng đầu nhà nước được coi là \"thiên tử\" có trách nhiệm gì?", options: ["Bảo vệ quyền lợi của nhân dân.", "Phát triển kinh tế xã hội.", "Chuyên đạt và thực hiện ý chí của thần.", "Tổ chức bầu cử dân chủ."], answer: "C" },
+                { question: "Theo thuyết gia trưởng, sự xuất hiện của Nhà nước bắt nguồn từ đâu?", options: ["Sự thỏa thuận của các cá nhân.", "Sự phát triển của gia đình và quyền lực của người chủ trong gia đình.", "Sự phân hóa giai cấp và đấu tranh giai cấp.", "Chiến tranh và bạo lực."], answer: "B" },
+                { question: "Ở các nhà nước vận dụng học thuyết gia trưởng, quyền lực nhà nước thường được truyền theo phương thức nào?", options: ["Bầu cử.", "Thế tập.", "Chỉ định.", "Thỏa thuận."], answer: "B" },
+                { question: "Thuyết nào vẫn đang có tầm ảnh hưởng lớn tới tổ chức và hoạt động của các nước dân chủ tư sản?", options: ["Thuyết thần quyền.", "Thuyết gia trưởng.", "Thuyết Khế ước xã hội.", "Thuyết bạo lực."], answer: "C" },
+                { question: "Theo thuyết Khế ước xã hội, Nhà nước được thành lập dựa trên cơ sở nào?", options: ["Quyền lực của người chủ gia đình.", "Ý chí của thần linh.", "Sự thoả thuận của mọi người trong xã hội.", "Kết quả của đấu tranh giai cấp."], answer: "C" },
+                { question: "Theo quan điểm của chủ nghĩa Mác – Lê-nin, thời kỳ xã hội loài người chưa có Nhà nước là thời kỳ nào?", options: ["Chiếm hữu nô lệ.", "Phong kiến.", "Cộng sản nguyên thủy.", "Tư bản chủ nghĩa."], answer: "C" },
+                { question: "Trong xã hội cộng sản nguyên thủy, việc duy trì trật tự được đảm bảo thông qua hoạt động của tổ chức nào?", options: ["Nhà nước.", "Chính phủ.", "Hội đồng thị tộc.", "Quân đội."], answer: "C" },
+                { question: "Theo quan điểm Mác – Lê-nin, tiền đề kinh tế cho sự xuất hiện của Nhà nước là gì?", options: ["Nền kinh tế tự nhiên.", "Sự tồn tại của chế độ tư hữu.", "Năng suất lao động thấp.", "Chưa có sự phân công lao động."], answer: "B" },
+                { question: "Theo quan điểm Mác – Lê-nin, tiền đề xã hội cho sự xuất hiện của Nhà nước là gì?", options: ["Xã hội chưa có sự phân hóa giai cấp.", "Sự đoàn kết trong thị tộc, bộ lạc.", "Sự phân hóa giai cấp, mâu thuẫn về lợi ích không thể tự điều hoà được.", "Quyền lực của Hội đồng thị tộc được duy trì."], answer: "C" },
+                { question: "Theo Lê-nin, sự tồn tại của nhà nước chứng tỏ điều gì?", options: ["Xã hội phát triển ổn định.", "Những mâu thuẫn giai cấp là không thể điều hòa được.", "Mọi người đều bình đẳng về lợi ích.", "Chế độ tư hữu đã bị xóa bỏ."], answer: "B" },
+                { question: "Bản chất của Nhà nước thể hiện ở hai thuộc tính cố hữu nào?", options: ["Tính đối nội và tính đối ngoại.", "Tính kinh tế và tính chính trị.", "Tính giai cấp và tính xã hội.", "Tính cưỡng chế và tính giáo dục."], answer: "C" },
+                { question: "Thuộc tính nào thể hiện việc Nhà nước bảo vệ lợi ích của giai cấp thống trị?", options: ["Tính xã hội.", "Tính giai cấp.", "Tính dân chủ.", "Tính pháp quyền."], answer: "B" },
+                { question: "Tính xã hội của nhà nước thể hiện ở việc Nhà nước thực hiện các hoạt động nào?", options: ["Chỉ bảo vệ lợi ích của giai cấp cầm quyền.", "Đảm bảo sự ổn định chung, tập trung nguồn lực xử lý các vấn đề cấp bách (thiên tai, ngoại xâm...).", "Duy trì mâu thuẫn giai cấp.", "Chỉ thực hiện hoạt động đối ngoại."], answer: "B" },
+                { question: "Chức năng của nhà nước là gì?", options: ["Là các cơ quan trong bộ máy nhà nước.", "Là phương hướng hoạt động chủ yếu của nhà nước thể hiện bản chất, vai trò sứ mệnh xã hội và mục tiêu của nhà nước.", "Là cách thức tổ chức quyền lực nhà nước.", "Là những dấu hiệu đặc trưng của nhà nước."], answer: "B" },
+                { question: "Chức năng của Nhà nước thường được phân chia thành?", options: ["Chức năng lập pháp và hành pháp.", "Chức năng kinh tế và chính trị.", "Chức năng đối nội và chức năng đối ngoại.", "Chức năng tư pháp và giám sát."], answer: "C" },
+                { question: "Hoạt động quản lý nhà nước trên các mặt chính trị, kinh tế, văn hóa, giáo dục thuộc chức năng nào?", options: ["Chức năng đối ngoại.", "Chức năng đối nội.", "Chức năng lập pháp.", "Chức năng tư pháp."], answer: "B" },
+                { question: "Việc thiết lập mối quan hệ bang giao, hợp tác cùng phát triển thuộc chức năng nào của Nhà nước?", options: ["Chức năng đối nội.", "Chức năng đối ngoại.", "Chức năng kinh tế.", "Chức năng hành pháp."], answer: "B" },
+                { question: "Kiểu nhà nước là gì?", options: ["Là cách thức tổ chức quyền lực theo lãnh thổ.", "Là hệ thống các phương pháp thực hiện quyền lực.", "Là những dấu hiệu đặc trưng cơ bản thể hiện bản chất giai cấp của Nhà nước phản ánh hình thái kinh tế - xã hội nhất định.", "Là tổng thể các cơ quan nhà nước."], answer: "C" },
+                { question: "Theo chủ nghĩa Mác – Lê-nin, có bao nhiêu kiểu nhà nước trong lịch sử tương ứng với các hình thái kinh tế - xã hội có giai cấp?", options: ["Ba.", "Bốn.", "Năm.", "Sáu."], answer: "B" },
+                { question: "Kiểu nhà nước đầu tiên trong lịch sử là?", options: ["Nhà nước phong kiến.", "Nhà nước chủ nô.", "Nhà nước tư sản.", "Nhà nước XHCN."], answer: "B" },
+                { question: "Về mặt kinh tế, nhà nước chủ nô tồn tại dựa trên chế độ sở hữu nào?", options: ["Sở hữu toàn dân.", "Sở hữu ruộng đất của địa chủ.", "Sở hữu của chủ nô về tư liệu sản xuất và nô lệ.", "Sở hữu tư nhân trong kinh tế thị trường."], answer: "C" },
+                { question: "Trong nhà nước phong kiến, hai giai cấp cơ bản là?", options: ["Chủ nô và nô lệ.", "Địa chủ và nông dân.", "Tư sản và vô sản.", "Công nhân và nông dân."], answer: "B" },
+                { question: "Kiểu nhà nước nào có điểm tiến bộ như đảm bảo quyền bình đẳng, tự do dân chủ, bộ máy nhà nước tổ chức khoa học (lập pháp, hành pháp, tư pháp)?", options: ["Nhà nước chủ nô.", "Nhà nước phong kiến.", "Nhà nước tư sản.", "Nhà nước quân chủ chuyên chế."], answer: "C" },
+                { question: "Nền tảng giai cấp của nhà nước xã hội chủ nghĩa là gì?", options: ["Giai cấp chủ nô.", "Giai cấp địa chủ.", "Giai cấp tư sản.", "Giai cấp vô sản (liên minh công - nông - trí thức)."], answer: "D" },
+                { question: "Hình thức nhà nước thể hiện ở ba khía cạnh nào?", options: ["Lập pháp, hành pháp, tư pháp.", "Đối nội, đối ngoại, kinh tế.", "Hình thức chính thể, hình thức cấu trúc nhà nước và chế độ chính trị.", "Tính giai cấp, tính xã hội, tính pháp quyền."], answer: "C" },
+                { question: "Hình thức chính thể nào mà nguyên thủ quốc gia được chọn theo hình thức thế tập?", options: ["Cộng hòa.", "Quân chủ.", "Dân chủ.", "Đơn nhất."], answer: "B" },
+                { question: "Trong hình thức quân chủ chuyên chế, quyền lực nhà nước được tổ chức như thế nào?", options: ["Phân chia cho nghị viện, chính phủ, tòa án.", "Tập trung cao độ vào nguyên thủ quốc gia.", "Thuộc về nhân dân.", "Nguyên thủ chỉ có quyền hạn hình thức."], answer: "B" },
+                { question: "Hình thức cấu trúc của Nhà nước thể hiện mối quan hệ nào?", options: ["Giữa lập pháp, hành pháp và tư pháp.", "Giữa chính quyền trung ương và địa phương.", "Giữa Nhà nước và công dân.", "Giữa các quốc gia."], answer: "B" },
+                { question: "Nhà nước đơn nhất có đặc điểm gì về hệ thống pháp luật?", options: ["Mỗi địa phương có hệ thống pháp luật riêng.", "Có nhiều hệ thống pháp luật song song.", "Chỉ có một hệ thống pháp luật thống nhất trong cả nước.", "Pháp luật trung ương không có hiệu lực ở địa phương."], answer: "C" },
+                { question: "Chế độ chính trị là thuật ngữ chỉ điều gì?", options: ["Cách thức tổ chức cơ quan nhà nước.", "Hệ thống các nguyên tắc, phương thức, biện pháp thực hiện quyền lực nhà nước.", "Bản chất giai cấp của nhà nước.", "Chức năng của nhà nước."], answer: "B" },
+                { question: "Trong bộ máy nhà nước, Nguyên thủ quốc gia giữ vai trò gì?", options: ["Đứng đầu bộ máy hành pháp.", "Thực hiện chức năng xét xử.", "Đứng đầu Nhà nước, thay mặt cho đất nước về đối nội và đối ngoại.", "Thực hiện quyền công tố."], answer: "C" },
+                { question: "Cơ quan nào thực hiện quyền tư pháp với chức năng xét xử các vụ án?", options: ["Quốc hội.", "Chính phủ.", "Tòa án.", "Viện kiểm sát."], answer: "C" }
+            ],
+            "BỘ ĐỀ 2: BÀI 2 - PHÁP LUẬT": [
+                { question: "Theo quan điểm Mác - Lênin, pháp luật là công cụ quản lý xã hội ra đời khi nào?", options: ["Ngay từ khi có xã hội loài người.", "Khi xã hội đã phát triển đến một trình độ nhất định, xã hội trở nên phức tạp, có giai cấp.", "Khi các quy phạm đạo đức không còn tồn tại.", "Khi Nhà nước phong kiến ra đời."], answer: "B" },
+                { question: "Pháp luật là quy tắc xử sự mang tính chất gì đối với mọi cơ quan, tổ chức, cá nhân?", options: ["Tự nguyện.", "Khuyến khích.", "Bắt buộc chung.", "Hướng dẫn."], answer: "C" },
+                { question: "Pháp luật được nhà nước bảo đảm thực hiện bằng những biện pháp nào?", options: ["Chỉ bằng cưỡng chế.", "Chỉ bằng giáo dục, thuyết phục.", "Bằng dư luận xã hội.", "Bằng biện pháp tổ chức, giáo dục, thuyết phục, cưỡng chế."], answer: "D" },
+                { question: "Pháp luật là hệ thống các quy tắc xử sự do ai đặt ra hoặc thừa nhận?", options: ["Giai cấp thống trị.", "Nhà nước.", "Các tổ chức xã hội.", "Cộng đồng dân cư."], answer: "B" },
+                { question: "Thuộc tính của pháp luật còn được gọi là gì?", options: ["Chức năng pháp luật.", "Vai trò pháp luật.", "Đặc trưng của pháp luật.", "Bản chất pháp luật."], answer: "C" },
+                { question: "Pháp luật có những thuộc tính (đặc trưng) cơ bản nào được nêu trong tài liệu?", options: ["Tính giai cấp và tính xã hội.", "Tính đối nội và tính đối ngoại.", "Tính quy phạm phổ biến, tính xác định và chặt chẽ về mặt hình thức, tính cưỡng chế.", "Tính điều chỉnh, tính bảo vệ và tính giáo dục."], answer: "C" },
+                { question: "Thuộc tính nào thể hiện pháp luật là khuôn mẫu, mô hình, thước đo cho hành vi xử sự của con người?", options: ["Tính cưỡng chế.", "Tính xác định và chặt chẽ về mặt hình thức.", "Tính quy phạm phổ biến.", "Tính giai cấp."], answer: "C" },
+                { question: "Tính quy phạm của pháp luật xác định giới hạn hành vi ở những khía cạnh nào?", options: ["Hành vi đúng và sai.", "Hành vi đạo đức và phi đạo đức.", "Hành vi được cho phép, hành vi bị cấm đoán, hành vi bắt buộc thực hiện.", "Hành vi có lợi và có hại."], answer: "C" },
+                { question: "Pháp luật thường điều chỉnh những mối quan hệ mang tính chất nào?", options: ["Cá biệt, cụ thể.", "Phổ biến, điển hình và ổn định.", "Chỉ các quan hệ kinh tế.", "Chỉ các quan hệ chính trị."], answer: "B" },
+                { question: "Thuộc tính nào thể hiện việc pháp luật luôn tồn tại dưới những hình thức xác định (tập quán pháp, tiền lệ pháp, văn bản QPPL)?", options: ["Tính quy phạm phổ biến.", "Tính xác định và chặt chẽ về mặt hình thức.", "Tính cưỡng chế.", "Tính xã hội."], answer: "B" },
+                { question: "Về hình thức bên ngoài, pháp luật tồn tại chủ yếu ở dạng nào?", options: ["Tín điều tôn giáo.", "Quy phạm đạo đức.", "Văn bản quy phạm pháp luật.", "Dư luận xã hội."], answer: "C" },
+                { question: "Yêu cầu đối với ngôn ngữ trong văn bản pháp luật là gì?", options: ["Trừu tượng, đa nghĩa.", "Chính xác, súc tích, dễ hiểu, đơn nghĩa và đúng ngữ pháp.", "Sử dụng ngôn ngữ địa phương.", "Phức tạp, mang tính nghệ thuật."], answer: "B" },
+                { question: "Thuộc tính nào của pháp luật dựa trên quyền lực nhà nước và đảm bảo pháp luật được thực hiện?", options: ["Tính quy phạm phổ biến.", "Tính xác định và chặt chẽ về mặt hình thức.", "Tính cưỡng chế.", "Tính giai cấp."], answer: "C" },
+                { question: "Việc thực hiện các quy phạm xã hội khác (đạo đức, tôn giáo) chủ yếu dựa trên yếu tố nào?", options: ["Quyền lực nhà nước.", "Biện pháp cưỡng chế.", "Đức tin, sự tự giác, dư luận xã hội.", "Văn bản pháp luật."], answer: "C" },
+                { question: "Theo học thuyết Mác - Lênin, nguyên nhân ra đời của nhà nước cũng là nguyên nhân dẫn đến sự hình thành của cái gì?", options: ["Tôn giáo.", "Pháp luật.", "Đạo đức.", "Phân công lao động."], answer: "B" },
+                { question: "Trong thời kỳ cộng sản nguyên thủy, xã hội duy trì cuộc sống dựa trên các quy phạm nào?", options: ["Pháp luật.", "Văn bản quy phạm pháp luật.", "Phong tục, tập quán, đạo đức, các tín điều tôn giáo.", "Tiền lệ pháp."], answer: "C" },
+                { question: "Các quy phạm xã hội trong thời kỳ cộng sản nguyên thủy có đặc điểm gì?", options: ["Mang tính bắt buộc chung do nhà nước đảm bảo.", "Phản ánh ý chí của giai cấp thống trị.", "Phản ánh ý chí chung, phù hợp lợi ích của tất cả thành viên và được tự giác thực hiện.", "Có tính xác định chặt chẽ về hình thức."], answer: "C" },
+                { question: "Pháp luật xuất hiện do những thay đổi nào trong xã hội?", options: ["Sự xuất hiện tư hữu, phân hóa giai cấp, và các quy tắc xã hội cũ không còn phù hợp.", "Nền kinh tế tự nhiên phát triển mạnh.", "Mọi người vẫn duy trì lợi ích chung và tự nguyện tuân theo tập quán.", "Sự can thiệp của lực lượng siêu nhiên."], answer: "A" },
+                { question: "Con đường hình thành pháp luật thứ nhất là gì?", options: ["Giai cấp thống trị tự nghĩ ra quy tắc mới.", "Nhà nước chọn lọc, thừa nhận những quy tắc có sẵn (tập quán, đạo đức...) có lợi cho giai cấp thống trị.", "Thông qua cách mạng xã hội.", "Do sự thỏa thuận của mọi người."], answer: "B" },
+                { question: "Con đường hình thành pháp luật thứ hai là gì?", options: ["Nhà nước thừa nhận tín điều tôn giáo.", "Giai cấp thống trị đặt ra những quy tắc xử sự mới, dùng quyền lực nhà nước bắt buộc mọi thành viên tuân theo.", "Nhà nước sao chép pháp luật nước ngoài.", "Các tổ chức xã hội tự ban hành quy định."], answer: "B" },
+                { question: "Theo quan điểm Mác - Lênin, nhà nước và pháp luật là sản phẩm của cái gì?", options: ["Ý muốn chủ quan của con người.", "Sự phát triển tự nhiên.", "Xã hội có giai cấp và đấu tranh giai cấp.", "Lực lượng siêu nhiên."], answer: "C" },
+                { question: "Bản chất của pháp luật được thể hiện ở hai mặt nào?", options: ["Kinh tế và chính trị.", "Đối nội và đối ngoại.", "Giai cấp và xã hội.", "Chủ quan và khách quan."], answer: "C" },
+                { question: "Theo học thuyết Mác - Lênin, pháp luật chỉ tồn tại và phát triển trong xã hội có đặc điểm gì?", options: ["Không có giai cấp.", "Có giai cấp.", "Cộng sản nguyên thủy.", "Kinh tế tự nhiên."], answer: "B" },
+                { question: "Bản chất giai cấp của pháp luật thể hiện trước hết ở chỗ nào?", options: ["Phản ánh ý chí của toàn thể nhân dân.", "Phản ánh ý chí của giai cấp thống trị.", "Là công cụ duy trì trật tự chung.", "Mang tính bắt buộc chung."], answer: "B" },
+                { question: "Pháp luật của nhà nước chiếm hữu nô lệ quy định điều gì?", options: ["Quyền bình đẳng giữa các giai cấp.", "Quyền lực vô hạn của chủ nô và tình trạng vô quyền của những người nô lệ.", "Bảo vệ nhân dân lao động.", "Xóa bỏ tư hữu."], answer: "B" },
+                { question: "Tính xã hội của pháp luật thể hiện ở điểm nào?", options: ["Chỉ phục vụ lợi ích giai cấp thống trị.", "Là công cụ để tổ chức đời sống xã hội, duy trì sự ổn định, công bằng, vì lợi ích chung.", "Chỉ điều chỉnh quan hệ giữa các giai cấp.", "Do giai cấp thống trị tự nghĩ ra."], answer: "B" },
+                { question: "Mối quan hệ giữa tính giai cấp và tính xã hội của pháp luật là gì?", options: ["Đối lập, loại trừ lẫn nhau.", "Có mối quan hệ mật thiết với nhau.", "Tính giai cấp luôn quan trọng hơn.", "Tính xã hội luôn lấn át tính giai cấp."], answer: "B" },
+                { question: "Pháp luật vừa mang tính chủ quan lại vừa mang tính khách quan vì lý do gì?", options: ["Do giai cấp thống trị tự nghĩ ra.", "Phát sinh từ thực tiễn đời sống xã hội (khách quan) nhưng thông qua ý chí chủ quan của nhà làm luật.", "Hoàn toàn do yếu tố tự nhiên quyết định.", "Là ý chí của thần linh."], answer: "B" },
+                { question: "Chức năng của pháp luật là gì?", options: ["Là hệ thống các quy tắc xử sự chung.", "Là những phương diện (mặt) tác động của pháp luật, thể hiện bản chất, vai trò và giá trị xã hội của pháp luật.", "Là cách thức biểu hiện ra bên ngoài của pháp luật.", "Là những đặc điểm cơ bản của pháp luật."], answer: "B" },
+                { question: "Pháp luật có những chức năng cơ bản nào?", options: ["Kinh tế, chính trị, văn hóa.", "Lập pháp, hành pháp, tư pháp.", "Điều chỉnh, bảo vệ và giáo dục.", "Đối nội và đối ngoại."], answer: "C" },
+                { question: "Chức năng nào thể hiện sự tác động trực tiếp tới các quan hệ xã hội bằng cách ghi nhận, xác định quyền và nghĩa vụ của chủ thể?", options: ["Chức năng bảo vệ.", "Chức năng giáo dục.", "Chức năng điều chỉnh các quan hệ xã hội.", "Chức năng kinh tế."], answer: "C" },
+                { question: "Sự điều chỉnh của pháp luật nhằm mục đích gì?", options: ["Tạo ra sự bất bình đẳng.", "Bảo vệ lợi ích tuyệt đối của nhà nước.", "Tạo lập hành lang pháp lý, định hướng cho các quan hệ xã hội phát triển phù hợp quy luật khách quan và ý chí giai cấp thống trị.", "Hạn chế sự tự do của cá nhân."], answer: "C" },
+                { question: "Chức năng bảo vệ các quan hệ xã hội được thực hiện bằng cách nào?", options: ["Khuyến khích mọi hành vi.", "Quy định các chế tài để xử lý hành vi vi phạm, ngăn cấm hành vi xâm hại.", "Chỉ dùng biện pháp giáo dục.", "Ghi nhận quyền và nghĩa vụ."], answer: "B" },
+                { question: "Chức năng nào được thực hiện thông qua tác động tới ý thức và tâm lý con người, hình thành ý thức pháp luật?", options: ["Chức năng điều chỉnh.", "Chức năng bảo vệ.", "Chức năng giáo dục.", "Chức năng quản lý."], answer: "C" },
+                { question: "Vai trò nào của pháp luật được khẳng định tại Điều 8 Hiến pháp 2013: “Nhà nước quản lý xã hội bằng Hiến pháp và pháp luật...\"?", options: ["Là phương tiện chủ yếu để Nhà nước quản lý đời sống xã hội.", "Là cơ sở để củng cố quyền lực nhà nước.", "Góp phần tạo dựng quan hệ mới.", "Là cơ sở tạo lập quan hệ đối ngoại."], answer: "A" },
+                { question: "Vai trò nào thể hiện việc pháp luật quy định quyền, nghĩa vụ cơ bản của công dân và bảo đảm thực hiện?", options: ["Là phương tiện quản lý xã hội.", "Là phương tiện bảo vệ các quyền, lợi ích hợp pháp của cá nhân, tổ chức.", "Là cơ sở tăng cường quyền lực nhà nước.", "Là cơ sở tạo lập quan hệ đối ngoại."], answer: "B" },
+                { question: "Tính tiên phong (tiên liệu) của pháp luật thể hiện vai trò nào?", options: ["Là phương tiện quản lý xã hội.", "Là cơ sở tăng cường quyền lực nhà nước.", "Góp phần tạo dựng và ổn định những quan hệ mới, định hướng phát triển.", "Là phương tiện bảo vệ quyền lợi cá nhân."], answer: "C" },
+                { question: "Kiểu pháp luật là gì?", options: ["Là phương thức tồn tại của pháp luật.", "Là tổng thể những dấu hiệu cơ bản, đặc thù của pháp luật, thể hiện bản chất giai cấp và điều kiện tồn tại trong một hình thái KT-XH nhất định.", "Là hệ thống các quy phạm pháp luật.", "Là phương diện tác động của pháp luật."], answer: "B" },
+                { question: "Có bao nhiêu kiểu pháp luật tương ứng với các hình thái kinh tế - xã hội có giai cấp?", options: ["Ba.", "Bốn.", "Năm.", "Sáu."], answer: "B" },
+                { question: "Đặc điểm của pháp luật chủ nô là gì?", options: ["Bảo vệ tư hữu về ruộng đất.", "Thể hiện ý chí giai cấp công nhân.", "Công khai quy định chế độ bóc lột của chủ nô; thừa nhận quyền hạn vô hạn của chủ nô.", "Quy định quyền bình đẳng, tự do."], answer: "C" },
+                { question: "Kiểu pháp luật nào phân chia xã hội thành đẳng cấp, công khai tuyên bố đặc quyền và quy định hình phạt dã man?", options: ["Pháp luật chủ nô.", "Pháp luật phong kiến.", "Pháp luật tư sản.", "Pháp luật XHCN."], answer: "B" },
+                { question: "Kiểu pháp luật nào tiến bộ hơn các kiểu trước, có kỹ thuật lập pháp cao, nhưng vẫn thể hiện hình thức bóc lột tinh vi?", options: ["Pháp luật chủ nô.", "Pháp luật phong kiến.", "Pháp luật tư sản.", "Pháp luật cộng sản nguyên thủy."], answer: "C" },
+                { question: "Mục đích của pháp luật XHCN là gì?", options: ["Bảo vệ đặc quyền giai cấp thống trị.", "Hợp pháp hóa bạo lực.", "Hạn chế sự bóc lột, xóa bỏ chế độ tư hữu về tư liệu sản xuất (cơ bản), thực hiện công bằng xã hội.", "Bảo vệ tư hữu phục vụ lợi ích giai cấp tư sản."], answer: "C" },
+                { question: "Hình thức pháp luật là gì?", options: ["Là nội dung ý chí nhà nước.", "Là phương thức tồn tại và cách thức biểu hiện ra bên ngoài của pháp luật, chứa đựng nội dung pháp luật.", "Là bản chất giai cấp và xã hội.", "Là chức năng điều chỉnh và bảo vệ."], answer: "B" },
+                { question: "Pháp luật tồn tại dưới ba hình thức chủ yếu nào?", options: ["Hiến pháp, Luật, Nghị định.", "Quy phạm đạo đức, tôn giáo, pháp luật.", "Tập quán pháp, tiền lệ pháp và văn bản quy phạm pháp luật.", "Pháp luật chủ nô, phong kiến, tư sản."], answer: "C" },
+                { question: "Hình thức pháp luật nào xuất hiện sớm nhất, hình thành khi nhà nước thừa nhận tập quán xã hội?", options: ["Tiền lệ pháp.", "Văn bản quy phạm pháp luật.", "Tập quán pháp.", "Án lệ pháp."], answer: "C" },
+                { question: "Hạn chế của tập quán pháp là gì?", options: ["Được ban hành theo trình tự chặt chẽ.", "Rõ ràng, cụ thể.", "Thiếu cơ sở khoa học, ít biến đổi, tính cục bộ, bảo thủ, khó thay đổi.", "Đáp ứng linh hoạt yêu cầu hiện đại."], answer: "C" },
+                { question: "Hình thức pháp luật nào là việc nhà nước thừa nhận quyết định của cơ quan có thẩm quyền làm khuôn mẫu cho vụ việc tương tự?", options: ["Tập quán pháp.", "Tiền lệ pháp (Án lệ pháp).", "Văn bản quy phạm pháp luật.", "Quy phạm xã hội."], answer: "B" },
+                { question: "Hình thức pháp luật nào tiến bộ nhất, được ưu tiên sử dụng chủ yếu trong xã hội hiện đại?", options: ["Tập quán pháp.", "Tiền lệ pháp.", "Văn bản quy phạm pháp luật.", "Tín điều tôn giáo."], answer: "C" },
+                { question: "Ưu điểm của Văn bản quy phạm pháp luật là gì?", options: ["Hình thành chậm, bảo thủ.", "Dễ tạo sự tùy tiện.", "Rõ ràng, cụ thể, đáp ứng kịp thời nhu cầu điều chỉnh, khắc phục hạn chế của tập quán pháp và tiền lệ pháp.", "Không được ban hành theo trình tự chặt chẽ."], answer: "C" }
+            ],
+            "BỘ ĐỀ 3: BÀI 3 - QUY PHẠM PHÁP LUẬT": [
+                { question: "Theo C. Mác, bản chất con người là gì trong tính hiện thực của nó?", options: ["Một cái trừu tượng cố hữu của cá nhân riêng biệt.", "Tổng hòa những quan hệ xã hội.", "Sự bảo vệ của chính quyền.", "Quy tắc hành vi."], answer: "B" },
+                { question: "Quy phạm là gì?", options: ["Là hành vi xử sự của con người.", "Là quy tắc của hành vi đặt ra cho con người thực hiện.", "Là quan hệ giữa con người và tự nhiên.", "Là tổng thể các cơ quan nhà nước."], answer: "B" },
+                { question: "Pháp luật chỉ có thể điều chỉnh yếu tố nào của con người?", options: ["Tư tưởng, ý nghĩ.", "Ý niệm chưa thể hiện ra ngoài.", "Hành động hoặc không hành động (hành vi).", "Cảm xúc nội tâm."], answer: "C" },
+                { question: "Quy phạm xã hội điều chỉnh quan hệ nào?", options: ["Quan hệ giữa con người và tự nhiên.", "Quan hệ giữa người với người.", "Quan hệ giữa con người và công cụ lao động.", "Quan hệ giữa các quốc gia."], answer: "B" },
+                { question: "Quy phạm xã hội bao gồm những loại nào?", options: ["Kỹ thuật, đạo đức, pháp luật.", "Đạo đức, tập quán, tôn giáo và quy phạm pháp luật.", "Kinh tế, chính trị, văn hóa.", "Bắt buộc và cho phép."], answer: "B" },
+                { question: "Thói quen đã thành nếp trong đời sống xã hội, được cộng đồng thừa nhận và làm theo gọi là gì?", options: ["Phong tục.", "Hủ tục.", "Tập quán.", "Luật tục."], answer: "C" },
+                { question: "\"Phong tục\" là những thói quen mang yếu tố gì?", options: ["Tiêu cực, ảnh hưởng tự nhiên.", "Tích cực, mang yếu tố văn hóa (lề thói).", "Bắt buộc chung do nhà nước ban hành.", "Điều chỉnh quan hệ con người và tự nhiên."], answer: "B" },
+                { question: "Những thói quen xấu trong xã hội được gọi là gì?", options: ["Tập quán.", "Phong tục.", "Hủ tục.", "Luật tục."], answer: "C" },
+                { question: "Các quy tắc điều chỉnh quan hệ giữa con người và tự nhiên được gọi là gì?", options: ["Quy phạm xã hội.", "Quy phạm pháp luật.", "Quy phạm kỹ thuật.", "Quy phạm đạo đức."], answer: "C" },
+                { question: "Quy phạm pháp luật có đặc điểm nào sau đây?", options: ["Là quy tắc xử sự riêng biệt, áp dụng một lần.", "Do tổ chức xã hội ban hành.", "Là quy tắc xử sự chung, có hiệu lực bắt buộc chung, do cơ quan nhà nước ban hành và được Nhà nước bảo đảm thực hiện.", "Chỉ áp dụng trong phạm vi hẹp."], answer: "C" },
+                { question: "Đặc điểm nào thể hiện quy phạm pháp luật là khuôn mẫu cho hành vi con người?", options: ["Do Nhà nước bảo đảm thực hiện.", "Là quy tắc xử sự chung.", "Có tính hệ thống.", "Là công cụ điều chỉnh quan hệ xã hội."], answer: "B" },
+                { question: "Nội dung quy phạm pháp luật thường thể hiện hai mặt nào?", options: ["Cho phép và bắt buộc.", "Đúng và sai.", "Tích cực và tiêu cực.", "Quyền và lợi ích."], answer: "A" },
+                { question: "Quy phạm pháp luật của nhà nước hiện đại chủ yếu tồn tại dưới hình thức nào?", options: ["Bất thành văn.", "Thành văn (trong các văn bản QPPL).", "Tập quán.", "Tín điều tôn giáo."], answer: "B" },
+                { question: "Dấu hiệu đặc trưng phân biệt quy phạm pháp luật với các quy phạm xã hội khác là gì?", options: ["Tự hình thành trong xã hội.", "Do Nhà nước ban hành hoặc thừa nhận và đảm bảo thực hiện.", "Không mang tính bắt buộc.", "Chủ yếu thực hiện tự nguyện."], answer: "B" },
+                { question: "Các quy phạm xã hội khác (ngoài pháp luật) có đặc điểm gì về hình thức?", options: ["Chặt chẽ, thống nhất.", "Thể hiện trong văn bản nhà nước.", "Manh mún, tản mạn, cục bộ.", "Hiệu lực pháp lý cao."], answer: "C" },
+                { question: "Căn cứ vào đối tượng và phương pháp điều chỉnh, quy phạm pháp luật được phân chia thành?", options: ["Nội dung và hình thức.", "Điều chỉnh và bảo vệ.", "Các ngành luật (hình sự, dân sự, hành chính...).", "Dứt khoát và không dứt khoát."], answer: "C" },
+                { question: "Quy phạm pháp luật nào xác định quyền, nghĩa vụ hay trách nhiệm của chủ thể?", options: ["Hình thức.", "Nội dung.", "Hướng dẫn.", "Cấm đoán."], answer: "B" },
+                { question: "Quy phạm pháp luật nào xác định trình tự, thủ tục thực hiện quyền, nghĩa vụ?", options: ["Nội dung.", "Hình thức.", "Điều chỉnh.", "Bảo vệ."], answer: "B" },
+                { question: "Quy phạm pháp luật nào xác định các biện pháp cưỡng chế đối với chủ thể vi phạm?", options: ["Điều chỉnh.", "Bảo vệ.", "Nội dung.", "Hình thức."], answer: "B" },
+                { question: "Quy phạm pháp luật nào có phần quy định chỉ nêu một cách xử sự rõ ràng, chặt chẽ?", options: ["Không dứt khoát.", "Hướng dẫn.", "Dứt khoát.", "Tùy nghi."], answer: "C" },
+                { question: "Quy phạm pháp luật nào buộc chủ thể phải thực hiện hành vi nhất định?", options: ["Bắt buộc.", "Cấm đoán.", "Cho phép.", "Hướng dẫn."], answer: "A" },
+                { question: "Cấu trúc của quy phạm pháp luật bao gồm?", options: ["Chủ thể, Khách thể, Nội dung.", "Giả định, Quy định, Chế tài.", "Quy phạm, Chế định, Ngành luật.", "Lỗi, Động cơ, Mục đích."], answer: "B" },
+                { question: "Bộ phận nào nêu lên những điều kiện, hoàn cảnh có thể xảy ra trong thực tế?", options: ["Quy định.", "Chế tài.", "Giả định.", "Khách thể."], answer: "C" },
+                { question: "Dấu hiệu nhận biết “Giả định” là trả lời câu hỏi nào?", options: ["Xử sự như thế nào?", "Chịu hậu quả gì?", "Chủ thể nào? ở trong hoàn cảnh nào?", "Mục đích là gì?"], answer: "C" },
+                { question: "Loại giả định nào chỉ nêu một hoàn cảnh, điều kiện?", options: ["Phức tạp.", "Giản đơn.", "Tuyệt đối.", "Tương đối."], answer: "B" },
+                { question: "Loại giả định nào nêu nhiều hoàn cảnh và giữa chúng có mối liên hệ ràng buộc?", options: ["Giản đơn.", "Phức tạp.", "Dứt khoát.", "Không dứt khoát."], answer: "B" },
+                { question: "Bộ phận nào nêu lên cách thức xử sự mà chủ thể được phép hoặc buộc phải thực hiện?", options: ["Giả định.", "Quy định.", "Chế tài.", "Nội dung."], answer: "B" },
+                { question: "Dấu hiệu nhận biết “Quy định” là trả lời câu hỏi nào?", options: ["Chủ thể nào? Hoàn cảnh nào?", "Chịu hậu quả gì?", "Xử sự như thế nào? (Được/Không được/Phải làm gì?).", "Ai có thẩm quyền?"], answer: "C" },
+                { question: "Loại quy định nào chỉ nêu một cách xử sự bắt buộc?", options: ["Không dứt khoát.", "Dứt khoát.", "Hướng dẫn.", "Tùy nghi."], answer: "B" },
+                { question: "Loại quy định nào nêu nhiều cách xử sự và cho phép chủ thể tùy nghi lựa chọn?", options: ["Dứt khoát.", "Không dứt khoát.", "Bắt buộc.", "Cấm đoán."], answer: "B" },
+                { question: "Bộ phận nào nêu lên biện pháp tác động, thể hiện thái độ của Nhà nước đối với chủ thể vi phạm?", options: ["Giả định.", "Quy định.", "Chế tài.", "Khuyến khích."], answer: "C" },
+                { question: "Chế tài là một trong những biện pháp gì của Nhà nước?", options: ["Giáo dục.", "Thuyết phục.", "Cưỡng chế.", "Khuyến khích."], answer: "C" },
+                { question: "Biện pháp nào sau đây KHÔNG phải là chế tài của quy phạm pháp luật theo tài liệu?", options: ["Phạt tù.", "Phạt tiền.", "Biện pháp bắt buộc chữa bệnh.", "Cảnh cáo."], answer: "C" },
+                { question: "Dấu hiệu nhận biết “Chế tài” là trả lời câu hỏi nào?", options: ["Chủ thể nào? Hoàn cảnh nào?", "Xử sự như thế nào?", "Chịu hậu quả gì nếu không thực hiện đúng quy định?", "Có hiệu lực khi nào?"], answer: "C" },
+                { question: "Trong thực tiễn trình bày quy phạm pháp luật, nhận định nào là ĐÚNG?", options: ["Phải có đủ cả ba bộ phận.", "Trật tự luôn là giả định, quy định, chế tài.", "Giả định là bộ phận không thể thiếu; nếu thiếu chế tài thì có thể được quy định ở văn bản khác.", "Quy định là bộ phận duy nhất không thể thiếu."], answer: "C" },
+                { question: "Mô hình chung của các quy phạm pháp luật thường được thể hiện là?", options: ["“Vì... nên...”.", "“Nếu... thì...”.", "“Do đó...”.", "“Tuy nhiên...”."], answer: "B" },
+                { question: "Hệ thống pháp luật được định nghĩa là gì?", options: ["Tổng thể các cơ quan nhà nước.", "Tổng thể các quy phạm pháp luật có mối liên hệ thống nhất, được phân định thành các chế định, ngành luật.", "Là bộ phận của quy phạm pháp luật.", "Là văn bản do cơ quan nhà nước ban hành."], answer: "B" },
+                { question: "Cấu trúc của hệ thống pháp luật gồm những thành tố nào?", options: ["Giả định, Quy định, Chế tài.", "Quy phạm pháp luật, Chế định pháp luật, Ngành luật.", "Văn bản luật, Văn bản dưới luật.", "Lập pháp, Hành pháp, Tư pháp."], answer: "B" },
+                { question: "Thành tố nhỏ nhất (tế bào) trong hệ thống cấu trúc pháp luật là gì?", options: ["Chế định pháp luật.", "Ngành luật.", "Quy phạm pháp luật.", "Điều luật."], answer: "C" },
+                { question: "Một số quy phạm pháp luật có đặc điểm chung giống nhau điều chỉnh một nhóm quan hệ xã hội tương ứng gọi là gì?", options: ["Ngành luật.", "Chế định pháp luật.", "Hệ thống pháp luật.", "Văn bản pháp luật."], answer: "B" },
+                { question: "Tập hợp các chế định pháp luật có đặc tính chung điều chỉnh các quan hệ cùng loại trong một lĩnh vực nhất định gọi là gì?", options: ["Quy phạm pháp luật.", "Chế định pháp luật.", "Ngành luật.", "Hệ thống pháp luật."], answer: "C" },
+                { question: "Văn bản quy phạm pháp luật là gì?", options: ["Là mọi văn bản do cơ quan nhà nước ban hành.", "Là văn bản có chứa quy phạm pháp luật, được ban hành theo đúng thẩm quyền, hình thức, trình tự, thủ tục luật định.", "Là quyết định cá biệt giải quyết vụ việc cụ thể.", "Là các bản án của Tòa án."], answer: "B" },
+                { question: "Đặc điểm nào sau đây là của văn bản quy phạm pháp luật?", options: ["Chỉ áp dụng một lần.", "Nội dung không chứa quy phạm pháp luật.", "Phải do cơ quan nhà nước có thẩm quyền ban hành hoặc phối hợp ban hành.", "Trình tự ban hành không cần theo quy định."], answer: "C" },
+                { question: "Theo Luật Ban hành VBQPPL 2015 (sửa đổi 2020), hệ thống văn bản QPPL Việt Nam gồm bao nhiêu loại được liệt kê?", options: ["10 loại.", "12 loại.", "15 loại.", "16 loại."], answer: "D" },
+                { question: "Văn bản nào có giá trị pháp lý cao nhất trong hệ thống văn bản QPPL Việt Nam?", options: ["Bộ luật, Luật.", "Hiến pháp.", "Nghị định.", "Pháp lệnh."], answer: "B" },
+                { question: "Cơ quan nào có thẩm quyền ban hành Bộ luật, luật, nghị quyết?", options: ["Chính phủ.", "Chủ tịch nước.", "Quốc hội.", "Tòa án nhân dân tối cao."], answer: "C" },
+                { question: "Chủ tịch nước có thẩm quyền ban hành loại văn bản QPPL nào?", options: ["Nghị định.", "Thông tư.", "Lệnh, quyết định.", "Pháp lệnh."], answer: "C" },
+                { question: "Chính phủ có thẩm quyền ban hành loại văn bản QPPL nào?", options: ["Luật.", "Nghị định.", "Thông tư.", "Quyết định (của Chủ tịch nước)."], answer: "B" },
+                { question: "Bộ trưởng, Thủ trưởng cơ quan ngang bộ có thẩm quyền ban hành loại văn bản QPPL nào?", options: ["Nghị định.", "Quyết định.", "Thông tư.", "Nghị quyết."], answer: "C" },
+                { question: "Hiệu lực trở về trước (hồi tố) của văn bản QPPL là gì?", options: ["Áp dụng đối với quan hệ xã hội phát sinh sau thời điểm có hiệu lực.", "Áp dụng đối với quan hệ xã hội phát sinh trước thời điểm bắt đầu có hiệu lực.", "Thời điểm chấm dứt hiệu lực.", "Phạm vi không gian tác động."], answer: "B" }
+            ],
+            "BỘ ĐỀ 4: BÀI 4 - QUAN HỆ PHÁP LUẬT": [
+                { question: "Quan hệ pháp luật là gì?", options: ["Là quan hệ giữa người với người trong xã hội, tồn tại khách quan.", "Là quan hệ xã hội được các quy phạm pháp luật điều chỉnh.", "Là các quy phạm xã hội như đạo đức, tôn giáo.", "Là quan hệ giữa con người và tự nhiên."], answer: "B" },
+                { question: "Trong quan hệ pháp luật, quyền và nghĩa vụ của các bên tham gia được đảm bảo thực hiện bởi ai?", options: ["Các tổ chức xã hội.", "Cộng đồng dân cư.", "Nhà nước.", "Các bên tự thỏa thuận."], answer: "C" },
+                { question: "Quan hệ nào sau đây KHÔNG phải là quan hệ pháp luật?", options: ["Quan hệ mua bán tài sản.", "Quan hệ hôn nhân hợp pháp.", "Quan hệ bạn bè, yêu đương.", "Quan hệ lao động."], answer: "C" },
+                { question: "Quan hệ pháp luật là hình thức thực hiện điều gì trong đời sống xã hội?", options: ["Quy phạm đạo đức.", "Quy phạm pháp luật.", "Tín điều tôn giáo.", "Tập quán xã hội."], answer: "B" },
+                { question: "Đặc điểm nổi bật của quan hệ pháp luật là gì?", options: ["Mang tính khách quan tuyệt đối.", "Mang tính ý chí (của nhà nước và các bên tham gia).", "Không được bảo đảm thực hiện bằng cưỡng chế.", "Chỉ tồn tại trong lĩnh vực kinh tế."], answer: "B" },
+                { question: "Ý chí của Nhà nước trong quan hệ pháp luật được thể hiện thông qua điều gì?", options: ["Sự tự nguyện của các bên.", "Dư luận xã hội.", "Sức mạnh cưỡng chế của nhà nước.", "Quy phạm đạo đức."], answer: "C" },
+                { question: "Dựa vào lĩnh vực pháp luật điều chỉnh, quan hệ pháp luật được chia thành các loại nào?", options: ["Nội dung và hình thức.", "Dân sự, hành chính, hình sự...", "Tuyệt đối và tương đối.", "Đơn giản và phức tạp."], answer: "B" },
+                { question: "Dựa vào nội dung, tính chất, quan hệ pháp luật được chia thành hai loại nào?", options: ["Dân sự và hình sự.", "Nội dung và hình thức (thủ tục).", "Kinh tế và lao động.", "Trong nước và quốc tế."], answer: "B" },
+                { question: "Quan hệ pháp luật nào có nội dung xác định quyền, nghĩa vụ cụ thể của các bên (ví dụ: thừa kế, hợp đồng)?", options: ["Hình thức.", "Thủ tục.", "Nội dung.", "Tố tụng."], answer: "C" },
+                { question: "Quan hệ pháp luật nào có nội dung xác định về trình tự, thủ tục (ví dụ: tố tụng dân sự)?", options: ["Nội dung.", "Hình thức (thủ tục).", "Hợp đồng.", "Nhân thân."], answer: "B" },
+                { question: "Thành phần của quan hệ pháp luật bao gồm những yếu tố nào?", options: ["Giả định, Quy định, Chế tài.", "Chủ thể, Nội dung, Khách thể.", "Năng lực pháp luật, Năng lực hành vi.", "Quy phạm pháp luật, Sự kiện pháp lý."], answer: "B" },
+                { question: "Chủ thể của quan hệ pháp luật là gì?", options: ["Lợi ích vật chất hoặc tinh thần mong muốn đạt được.", "Quyền và nghĩa vụ pháp lý của các bên.", "Cá nhân, tổ chức có khả năng tham gia vào quan hệ pháp luật, đáp ứng điều kiện luật định.", "Điều kiện, hoàn cảnh làm phát sinh quan hệ pháp luật."], answer: "C" },
+                { question: "Để trở thành chủ thể của quan hệ pháp luật, các cá nhân, tổ chức cần phải đáp ứng điều kiện gì?", options: ["Có tài sản độc lập.", "Có quốc tịch Việt Nam.", "Có năng lực pháp lý (năng lực chủ thể).", "Được sự đồng ý của các chủ thể khác."], answer: "C" },
+                { question: "Năng lực chủ thể bao gồm hai yếu tố nào?", options: ["Độ tuổi và khả năng nhận thức.", "Quyền pháp lý và nghĩa vụ pháp lý.", "Năng lực pháp luật và năng lực hành vi.", "Ý chí và hành động."], answer: "C" },
+                { question: "Khả năng của chủ thể có quyền và nghĩa vụ pháp lý theo quy định của pháp luật gọi là gì?", options: ["Năng lực hành vi.", "Năng lực pháp luật.", "Quyền chủ thể.", "Trách nhiệm pháp lý."], answer: "B" },
+                { question: "Năng lực pháp luật là điều kiện gì để chủ thể tham gia quan hệ pháp luật?", options: ["Điều kiện đủ.", "Điều kiện cần (tối thiểu).", "Điều kiện duy nhất.", "Điều kiện không bắt buộc."], answer: "B" },
+                { question: "Đặc điểm của năng lực pháp luật là gì?", options: ["Là thuộc tính tự nhiên.", "Là thuộc tính pháp lý và có tính bình đẳng (với chủ thể cùng loại).", "Không thể bị hạn chế.", "Xuất hiện muộn hơn năng lực hành vi."], answer: "B" },
+                { question: "Khả năng của chủ thể bằng chính hành vi của mình xác lập, thực hiện các quyền và nghĩa vụ pháp lý gọi là gì?", options: ["Năng lực pháp luật.", "Năng lực hành vi.", "Quyền pháp lý.", "Nghĩa vụ pháp lý."], answer: "B" },
+                { question: "Năng lực hành vi là khả năng gì của chủ thể?", options: ["Khả năng hưởng quyền theo quy định.", "Khả năng thực tế để thực hiện các quyền và nghĩa vụ pháp lý.", "Khả năng nhận thức về pháp luật.", "Khả năng tham gia tổ chức xã hội."], answer: "B" },
+                { question: "Đối với cá nhân, năng lực hành vi phụ thuộc vào các điều kiện nào?", options: ["Địa vị xã hội, tài sản.", "Quốc tịch, dân tộc.", "Độ tuổi, khả năng nhận thức, tình trạng sức khỏe, thể lực...", "Trình độ học vấn."], answer: "C" },
+                { question: "Đặc điểm của năng lực hành vi là gì?", options: ["Là thuộc tính tự nhiên.", "Có tính bình đẳng tuyệt đối.", "Là thuộc tính pháp lý và có tính đa dạng, phức tạp.", "Phát sinh từ khi sinh ra."], answer: "C" },
+                { question: "Trong mối quan hệ giữa năng lực pháp luật và năng lực hành vi, yếu tố nào là điều kiện cần?", options: ["Năng lực hành vi.", "Năng lực pháp luật.", "Cả hai đều là điều kiện cần.", "Cả hai đều là điều kiện đủ."], answer: "B" },
+                { question: "Trong mối quan hệ giữa năng lực pháp luật và năng lực hành vi, yếu tố nào là điều kiện đủ?", options: ["Năng lực pháp luật.", "Năng lực hành vi (khi đã có năng lực pháp luật).", "Sự kiện pháp lý.", "Ý chí nhà nước."], answer: "B" },
+                { question: "Nếu chủ thể có năng lực pháp luật nhưng mất năng lực hành vi thì việc tham gia vào quan hệ pháp luật như thế nào?", options: ["Không thể tham gia bất kỳ quan hệ nào.", "Tham gia mọi quan hệ bình thường.", "Có thể tham gia thông qua người đại diện hợp pháp (trừ trường hợp luật định).", "Chỉ tham gia quan hệ nhân thân."], answer: "C" },
+                { question: "Nhận định nào sau đây là ĐÚNG về mối quan hệ giữa năng lực pháp luật và năng lực hành vi?", options: ["Có thể có năng lực hành vi mà không có năng lực pháp luật.", "Năng lực pháp luật là tiền đề của năng lực hành vi pháp lý.", "Năng lực hành vi là tiền đề của năng lực pháp luật.", "Hai yếu tố này độc lập nhau."], answer: "B" },
+                { question: "Chủ thể là cá nhân bao gồm những đối tượng nào?", options: ["Chỉ công dân Việt Nam.", "Công dân, người nước ngoài, người không quốc tịch.", "Cá nhân và pháp nhân.", "Công dân và tổ chức."], answer: "B" },
+                { question: "Khái niệm nào phản ánh mối quan chính trị - pháp lý bền vững giữa cá nhân với nhà nước?", options: ["Dân tộc.", "Tôn giáo.", "Quốc tịch.", "Cư trú."], answer: "C" },
+                { question: "Năng lực pháp luật của công dân xuất hiện khi nào?", options: ["Khi đủ 18 tuổi.", "Khi đủ tuổi lao động.", "Từ khi được sinh ra.", "Khi đăng ký kết hôn."], answer: "C" },
+                { question: "Năng lực hành vi của công dân xuất hiện như thế nào so với năng lực pháp luật?", options: ["Cùng lúc.", "Muộn hơn và phát triển theo quá trình phát triển tự nhiên.", "Sớm hơn.", "Không liên quan."], answer: "B" },
+                { question: "Người nước ngoài là gì?", options: ["Người không có quốc tịch nào.", "Người mang quốc tịch của nhà nước họ đang sống.", "Người mang quốc tịch của nhà nước khác với nhà nước mà họ đang sinh sống.", "Người có hai quốc tịch."], answer: "C" },
+                { question: "Năng lực chủ thể của người nước ngoài so với công dân thì như thế nào?", options: ["Rộng hơn.", "Bằng nhau.", "Bị hạn chế hơn (ví dụ: không có quyền bầu cử).", "Hoàn toàn không có."], answer: "C" },
+                { question: "Pháp nhân còn được gọi là gì?", options: ["Tự nhiên nhân.", "Chủ thể “nhân tạo” hay \"con người pháp lý\".", "Cá nhân có năng lực hành vi đầy đủ.", "Tổ chức chính trị."], answer: "B" },
+                { question: "Điều kiện để một tổ chức có tư cách pháp nhân là gì?", options: ["Được thành lập hợp pháp, có cơ cấu tổ chức.", "Có tài sản độc lập và tự chịu trách nhiệm bằng tài sản của mình.", "Nhân danh mình tham gia quan hệ pháp luật một cách độc lập.", "Tất cả các điều kiện trên."], answer: "D" },
+                { question: "Năng lực pháp luật và năng lực hành vi của pháp nhân phát sinh và chấm dứt như thế nào?", options: ["Năng lực pháp luật phát sinh trước.", "Năng lực hành vi phát sinh trước.", "Phát sinh và chấm dứt cùng thời điểm (từ khi thành lập/chấm dứt).", "Năng lực pháp luật không bao giờ chấm dứt."], answer: "C" },
+                { question: "Năng lực hành vi của pháp nhân được thực hiện bởi ai?", options: ["Tất cả thành viên.", "Người đại diện hợp pháp (theo pháp luật hoặc ủy quyền).", "Cơ quan nhà nước cấp trên.", "Các đối tác."], answer: "B" },
+                { question: "Pháp nhân thương mại có mục tiêu chính là gì?", options: ["Hoạt động công ích.", "Tìm kiếm lợi nhuận và lợi nhuận được chia cho các thành viên.", "Quản lý nhà nước.", "Hoạt động từ thiện."], answer: "B" },
+                { question: "Chủ thể đặc biệt duy nhất có quyền lực nhà nước, ban hành luật là?", options: ["Pháp nhân.", "Cá nhân có chức vụ cao.", "Nhà nước.", "Tổ chức quốc tế."], answer: "C" },
+                { question: "Nội dung của quan hệ pháp luật là gì?", options: ["Các chủ thể tham gia.", "Các lợi ích mà chủ thể hướng tới.", "Các quyền và nghĩa vụ pháp lý của chủ thể.", "Sự kiện làm phát sinh quan hệ."], answer: "C" },
+                { question: "Quyền pháp lý của chủ thể là gì?", options: ["Cách thức xử sự bắt buộc phải thực hiện.", "Khả năng xử sự của chủ thể được thực hiện theo quy định của pháp luật.", "Lợi ích vật chất đạt được.", "Trách nhiệm pháp lý phải gánh chịu."], answer: "B" },
+                { question: "Quyền pháp lý của chủ thể được thể hiện ở các khía cạnh nào?", options: ["Khả năng lựa chọn cách xử sự phù hợp pháp luật.", "Khả năng yêu cầu chủ thể liên quan thực hiện nghĩa vụ.", "Khả năng yêu cầu cơ quan nhà nước bảo vệ quyền lợi.", "Tất cả các khía cạnh trên."], answer: "D" },
+                { question: "Nghĩa vụ pháp lý của chủ thể là gì?", options: ["Khả năng xử sự tự do lựa chọn.", "Cách thức xử sự mà chủ thể bắt buộc phải thực hiện.", "Lợi ích tinh thần hướng tới.", "Quyền yêu cầu chủ thể khác."], answer: "B" },
+                { question: "Nghĩa vụ pháp lý của chủ thể được thể hiện ở các khía cạnh chủ yếu nào?", options: ["Bắt buộc tiến hành cách xử sự theo quy định.", "Phải chịu trách nhiệm pháp lý khi không thực hiện đúng nghĩa vụ.", "Cả A và B đều đúng.", "Được tự do lựa chọn thực hiện hoặc không."], answer: "C" },
+                { question: "Khách thể của quan hệ pháp luật là gì?", options: ["Cá nhân, tổ chức tham gia.", "Quyền và nghĩa vụ pháp lý.", "Những lợi ích vật chất hoặc tinh thần mà các chủ thể tham gia quan hệ pháp luật mong muốn đạt được.", "Quy phạm pháp luật điều chỉnh."], answer: "C" },
+                { question: "Yếu tố nào thúc đẩy chủ thể tham gia vào quan hệ pháp luật?", options: ["Chủ thể.", "Nội dung.", "Khách thể.", "Quy phạm pháp luật."], answer: "C" },
+                { question: "Sự kiện pháp lý là gì?", options: ["Hành vi hợp pháp của chủ thể.", "Điều kiện, hoàn cảnh, tình huống thực tế được pháp luật gắn với việc phát sinh, thay đổi hoặc chấm dứt quan hệ pháp luật.", "Khả năng của chủ thể có quyền và nghĩa vụ.", "Lợi ích mà chủ thể mong muốn."], answer: "B" },
+                { question: "Sự kiện pháp lý đóng vai trò gì?", options: ["Là cầu nối giữa quy phạm pháp luật và quan hệ pháp luật thực tế.", "Xác định năng lực hành vi.", "Là nội dung chính của quan hệ pháp luật.", "Là mục đích cuối cùng của quan hệ pháp luật."], answer: "A" },
+                { question: "Hiện tượng tự nhiên xảy ra ngoài ý chí con người (ví dụ: động đất) làm phát sinh quan hệ pháp luật gọi là gì?", options: ["Hành vi pháp lý.", "Sự biến pháp lý.", "Xử sự pháp lý.", "Thời hiệu."], answer: "B" },
+                { question: "Sự kiện pháp lý phản ánh ý chí của chủ thể (ví dụ: ký kết hợp đồng) gọi là gì?", options: ["Sự biến pháp lý.", "Thời hạn.", "Hành vi pháp lý.", "Quyết định của cơ quan nhà nước."], answer: "C" },
+                { question: "Khoảng thời gian xác định mà khi hết thời hạn đó, quan hệ pháp luật sẽ phát sinh, thay đổi, chấm dứt gọi là gì?", options: ["Thời hiệu.", "Thời hạn.", "Sự kiện pháp lý.", "Xử sự pháp lý."], answer: "B" },
+                { question: "Căn cứ làm phát sinh quan hệ pháp luật thông qua các quyết định áp dụng pháp luật (ví dụ: bản án ly hôn) là gì?", options: ["Hành vi pháp lý.", "Sự biến pháp lý.", "Quyết định có hiệu lực của cơ quan nhà nước có thẩm quyền.", "Thời hạn."], answer: "C" }
+            ],
+            "BỘ ĐỀ 5: BÀI 5 - THỰC HIỆN & VI PHẠM PL": [
+                { question: "Thực hiện pháp luật là gì?", options: ["Là quá trình ban hành pháp luật.", "Là hành vi hợp pháp của các chủ thể khi tham gia vào các quan hệ xã hội được pháp luật điều chỉnh.", "Là hành vi trái pháp luật.", "Là việc áp dụng biện pháp cưỡng chế."], answer: "B" },
+                { question: "Hành vi hợp pháp là gì?", options: ["Là hành vi phù hợp với đạo đức.", "Là hành vi làm đúng theo những gì mà pháp luật quy định.", "Là hành vi mang lại lợi ích kinh tế.", "Là hành vi được dư luận đồng tình."], answer: "B" },
+                { question: "Đặc điểm nào sau đây là của thực hiện pháp luật?", options: ["Là hành vi trái pháp luật.", "Là hoạt động đưa các quy phạm pháp luật được thực hiện trên thực tế.", "Chỉ do cơ quan nhà nước tiến hành.", "Luôn là hành động tích cực."], answer: "B" },
+                { question: "Có bao nhiêu hình thức thực hiện pháp luật được nêu trong tài liệu?", options: ["Hai.", "Ba.", "Bốn.", "Năm."], answer: "C" },
+                { question: "Hình thức thực hiện pháp luật nào mà các chủ thể kiềm chế bản thân, không thực hiện điều pháp luật cấm?", options: ["Thi hành pháp luật.", "Sử dụng pháp luật.", "Tuân thủ pháp luật.", "Áp dụng pháp luật."], answer: "C" },
+                { question: "Hành vi tuân thủ pháp luật thường được thể hiện dưới dạng nào?", options: ["Hành động tích cực.", "Không hành động.", "Quyền lực nhà nước.", "Quyết định hành chính."], answer: "B" },
+                { question: "Hình thức thực hiện pháp luật nào mà các chủ thể thực hiện những hành vi tích cực mà pháp luật yêu cầu?", options: ["Tuân thủ pháp luật.", "Sử dụng pháp luật.", "Thi hành pháp luật.", "Áp dụng pháp luật."], answer: "C" },
+                { question: "Ví dụ \"người điều khiển xe mô-tô phải đội mũ bảo hiểm\" là biểu hiện của hình thức nào?", options: ["Sử dụng pháp luật.", "Tuân thủ pháp luật.", "Áp dụng pháp luật.", "Thi hành pháp luật."], answer: "D" },
+                { question: "Hình thức thực hiện pháp luật nào mà các chủ thể thực hiện các hành vi mà pháp luật cho phép?", options: ["Tuân thủ pháp luật.", "Thi hành pháp luật.", "Sử dụng pháp luật.", "Áp dụng pháp luật."], answer: "C" },
+                { question: "Trong hình thức sử dụng pháp luật, chủ thể có quyền gì?", options: ["Bắt buộc phải thực hiện hành vi.", "Bị cấm thực hiện hành vi.", "Có thể lựa chọn thực hiện hoặc không thực hiện hành vi trong khuôn khổ pháp luật.", "Phải xin phép cơ quan nhà nước."], answer: "C" },
+                { question: "Áp dụng pháp luật là hoạt động do ai thực hiện?", options: ["Mọi cá nhân, tổ chức.", "Chỉ người dân.", "Nhà nước, thông qua các cơ quan có thẩm quyền hoặc cá nhân, tổ chức được ủy quyền.", "Chỉ các tổ chức kinh tế."], answer: "C" },
+                { question: "Mục đích của hoạt động áp dụng pháp luật là gì?", options: ["Kiềm chế không làm điều pháp luật cấm.", "Thực hiện hành vi pháp luật cho phép.", "Tổ chức thực hiện quyền và nghĩa vụ pháp lý; thay đổi, đình chỉ hoặc chấm dứt các quan hệ pháp luật.", "Thực hiện nghĩa vụ bắt buộc."], answer: "C" },
+                { question: "Đặc trưng nào cho thấy các quyết định áp dụng pháp luật có tính bắt buộc và có thể được cưỡng chế?", options: ["Hoạt động mang tính quyền lực Nhà nước.", "Tiến hành theo trình tự, thủ tục.", "Là hoạt động điều chỉnh cá biệt.", "Đòi hỏi tính sáng tạo."], answer: "A" },
+                { question: "Đặc trưng nào đảm bảo tính công bằng, chính xác khi áp dụng pháp luật?", options: ["Mang tính quyền lực Nhà nước.", "Được tiến hành theo trình tự, thủ tục luật định.", "Là hoạt động điều chỉnh cá biệt.", "Đòi hỏi tính sáng tạo."], answer: "B" },
+                { question: "Áp dụng pháp luật là hoạt động điều chỉnh cá biệt nghĩa là gì?", options: ["Áp dụng cho tất cả mọi người.", "Chỉ áp dụng cho cá nhân đặc biệt.", "Điều chỉnh các tình huống thực tế cụ thể, đưa ra quyết định cụ thể.", "Chỉ áp dụng trong lĩnh vực hành chính."], answer: "C" },
+                { question: "Trường hợp nào cần áp dụng pháp luật?", options: ["Khi các chủ thể tự nguyện thực hiện nghĩa vụ.", "Khi xảy ra tranh chấp mà các bên không thể tự giải quyết.", "Khi các chủ thể không làm điều pháp luật cấm.", "Khi các chủ thể thực hiện quyền của mình."], answer: "B" },
+                { question: "Trường hợp nào sau đây cần sự can thiệp của Nhà nước thông qua áp dụng pháp luật?", options: ["Công dân thực hiện quyền tự do ngôn luận.", "Người tham gia giao thông không vượt đèn đỏ.", "Công nhận quan hệ hôn nhân (đăng ký kết hôn).", "Người kinh doanh nộp thuế."], answer: "C" },
+                { question: "Khi cần áp dụng chế tài đối với chủ thể vi phạm pháp luật (ví dụ: xử phạt), đó là hình thức nào?", options: ["Tuân thủ pháp luật.", "Thi hành pháp luật.", "Sử dụng pháp luật.", "Áp dụng pháp luật."], answer: "D" },
+                { question: "Quá trình áp dụng pháp luật thường bao gồm mấy giai đoạn?", options: ["Ba.", "Bốn.", "Năm.", "Sáu."], answer: "B" },
+                { question: "Giai đoạn nào là bước nền tảng, yêu cầu thu thập thông tin chính xác về sự kiện thực tế?", options: ["Lựa chọn quy phạm pháp luật.", "Ra quyết định áp dụng pháp luật.", "Phân tích và đánh giá sự kiện thực tế.", "Tổ chức thực hiện quyết định."], answer: "C" },
+                { question: "Giai đoạn nào xác định rõ quyền, nghĩa vụ hoặc trách nhiệm pháp lý của các bên liên quan?", options: ["Phân tích và đánh giá sự kiện thực tế.", "Lựa chọn quy phạm pháp luật.", "Ra quyết định áp dụng pháp luật.", "Tổ chức thực hiện quyết định."], answer: "C" },
+                { question: "Hình thức áp dụng pháp luật phổ biến nhất, bao gồm các văn bản như luật, nghị định, quyết định là gì?", options: ["Áp dụng tương tự pháp luật.", "Áp dụng tập quán.", "Văn bản pháp luật.", "Áp dụng án lệ."], answer: "C" },
+                { question: "Khi không có quy định cụ thể, cơ quan có thẩm quyền áp dụng quy định tương tự gọi là gì?", options: ["Áp dụng tập quán.", "Áp dụng pháp luật hồi tố.", "Áp dụng tương tự pháp luật.", "Áp dụng án lệ."], answer: "C" },
+                { question: "Việc áp dụng quy định mới cho hành vi xảy ra trước khi quy định đó có hiệu lực gọi là gì?", options: ["Áp dụng pháp luật hồi tố.", "Áp dụng tương tự pháp luật.", "Áp dụng án lệ.", "Giải thích pháp luật."], answer: "A" },
+                { question: "Nguyên tắc nào yêu cầu quyết định pháp lý phải dựa trên văn bản có hiệu lực tại thời điểm sự việc xảy ra?", options: ["Áp dụng văn bản có hiệu lực pháp lý cao hơn.", "Ưu tiên lựa chọn văn bản tại thời điểm có hiệu lực.", "Áp dụng văn bản ban hành sau.", "Áp dụng điều ước quốc tế."], answer: "B" },
+                { question: "Khi có mâu thuẫn giữa các văn bản pháp luật, nguyên tắc áp dụng là gì?", options: ["Áp dụng văn bản ban hành trước.", "Áp dụng văn bản có hiệu lực pháp lý cao hơn.", "Áp dụng văn bản có trách nhiệm nặng hơn.", "Tùy ý lựa chọn."], answer: "B" },
+                { question: "Nguyên tắc nhân đạo trong áp dụng pháp luật thể hiện ở việc nào?", options: ["Áp dụng văn bản hiệu lực cao hơn.", "Áp dụng văn bản ban hành sau.", "Áp dụng văn bản mới quy định trách nhiệm pháp lý nhẹ hơn cho hành vi xảy ra trước đó.", "Áp dụng điều ước quốc tế."], answer: "C" },
+                { question: "Vi phạm pháp luật là gì?", options: ["Là hành vi hợp pháp.", "Là hành vi nguy hiểm cho xã hội, trái pháp luật, có lỗi, do người có năng lực trách nhiệm pháp lý thực hiện.", "Là mọi hành vi gây thiệt hại.", "Là hành vi không phù hợp đạo đức."], answer: "B" },
+                { question: "Vi phạm pháp luật có những dấu hiệu cơ bản nào?", options: ["Hành vi xác định, trái pháp luật, có lỗi, có năng lực trách nhiệm pháp lý.", "Động cơ, mục đích, hậu quả.", "Chủ thể, khách thể, chủ quan, khách quan.", "Cố ý, vô ý, thiệt hại."], answer: "A" },
+                { question: "Dấu hiệu nào thể hiện vi phạm pháp luật phải là hành động hoặc không hành động thể hiện ra thế giới khách quan?", options: ["Dấu hiệu trái pháp luật.", "Dấu hiệu lỗi.", "Dấu hiệu hành vi xác định.", "Dấu hiệu năng lực trách nhiệm pháp lý."], answer: "C" },
+                { question: "Đặc điểm không thể thiếu của vi phạm pháp luật, thể hiện việc hành vi đó đi ngược lại quy định pháp luật là gì?", options: ["Tính nguy hiểm.", "Tính trái pháp luật.", "Tính có lỗi.", "Tính chịu trách nhiệm."], answer: "B" },
+                { question: "Lỗi là gì?", options: ["Là hành vi xác định của chủ thể.", "Là hậu quả nguy hiểm cho xã hội.", "Là trạng thái tâm lý phản ánh thái độ tiêu cực của đối tượng đối với hành vi và hậu quả.", "Là khả năng nhận thức của chủ thể."], answer: "C" },
+                { question: "Loại lỗi nào mà chủ thể nhận thức rõ hành vi là nguy hiểm, dự đoán hậu quả và mong muốn hậu quả xảy ra?", options: ["Cố ý gián tiếp.", "Cố ý trực tiếp.", "Vô ý vì quá tự tin.", "Vô ý do cẩu thả."], answer: "B" },
+                { question: "Loại lỗi nào mà chủ thể nhận thức rõ hành vi nguy hiểm, dự đoán hậu quả, dù không mong muốn nhưng để mặc hậu quả xảy ra?", options: ["Cố ý trực tiếp.", "Cố ý gián tiếp.", "Vô ý vì quá tự tin.", "Vô ý do cẩu thả."], answer: "B" },
+                { question: "Loại lỗi nào mà chủ thể nhận thức hành vi có thể gây hậu quả nguy hiểm, nhưng tin rằng hậu quả sẽ không xảy ra?", options: ["Cố ý trực tiếp.", "Cố ý gián tiếp.", "Vô ý vì quá tự tin.", "Vô ý do cẩu thả."], answer: "C" },
+                { question: "Loại lỗi nào mà chủ thể do cẩu thả nên không thấy trước hậu quả, mặc dù phải thấy trước?", options: ["Cố ý trực tiếp.", "Cố ý gián tiếp.", "Vô ý vì quá tự tin.", "Vô ý do cẩu thả."], answer: "D" },
+                { question: "Năng lực trách nhiệm pháp lý là gì?", options: ["Là trạng thái tâm lý của chủ thể.", "Là khả năng của đối tượng nhận thức tính chất nguy hiểm của hành vi, kiểm soát hành vi và sẵn sàng chịu trách nhiệm.", "Là mức độ thiệt hại gây ra.", "Là biện pháp cưỡng chế nhà nước."], answer: "B" },
+                { question: "Cấu thành của vi phạm pháp luật bao gồm những yếu tố nào?", options: ["Giả định, Quy định, Chế tài.", "Mặt khách quan, Mặt chủ quan, Chủ thể, Khách thể.", "Lỗi, Động cơ, Mục đích.", "Hành vi, Hậu quả, Công cụ."], answer: "B" },
+                { question: "Yếu tố nào thuộc mặt khách quan của vi phạm pháp luật?", options: ["Lỗi.", "Động cơ.", "Mục đích.", "Hành vi trái pháp luật, thiệt hại, mối quan hệ nhân quả."], answer: "D" },
+                { question: "Yếu tố nào thuộc mặt chủ quan của vi phạm pháp luật?", options: ["Hành vi trái pháp luật.", "Thời gian, địa điểm.", "Lỗi, động cơ, mục đích.", "Mức độ thiệt hại."], answer: "C" },
+                { question: "Để xác định trách nhiệm pháp lý với cá nhân, cần dựa vào yếu tố nào của chủ thể?", options: ["Địa vị xã hội, tài sản.", "Độ tuổi, khả năng nhận thức và điều khiển hành vi.", "Trình độ học vấn.", "Dân tộc, tôn giáo."], answer: "B" },
+                { question: "Khách thể của vi phạm pháp luật là gì?", options: ["Người thực hiện hành vi vi phạm.", "Các quan hệ xã hội được pháp luật bảo vệ bị xâm hại.", "Hậu quả thiệt hại vật chất.", "Công cụ, phương tiện vi phạm."], answer: "B" },
+                { question: "Vi phạm pháp luật được phân thành những loại nào?", options: ["Nghiêm trọng và ít nghiêm trọng.", "Cố ý và vô ý.", "Hình sự, hành chính, dân sự, kỷ luật.", "Nội dung và hình thức."], answer: "C" },
+                { question: "Loại vi phạm pháp luật nào là hành vi nguy hiểm cho xã hội được quy định trong Bộ luật hình sự?", options: ["Vi phạm hành chính.", "Vi phạm dân sự.", "Vi phạm kỷ luật.", "Vi phạm hình sự (tội phạm)."], answer: "D" },
+                { question: "Loại vi phạm nào xâm phạm trật tự quản lý nhà nước, mà không phải là tội phạm?", options: ["Vi phạm hình sự.", "Vi phạm hành chính.", "Vi phạm dân sự.", "Vi phạm kỷ luật."], answer: "B" },
+                { question: "Trách nhiệm pháp lý là gì?", options: ["Là hành vi vi phạm pháp luật của chủ thể.", "Là việc nhà nước buộc chủ thể vi phạm pháp luật phải gánh chịu hậu quả bất lợi, biện pháp cưỡng chế.", "Là trạng thái tâm lý có lỗi.", "Là khả năng nhận thức hành vi."], answer: "B" },
+                { question: "Đặc điểm nào sau đây là của trách nhiệm pháp lý?", options: ["Gắn liền với biện pháp khuyến khích.", "Luôn gắn liền với các biện pháp cưỡng chế nhà nước quy định trong chế tài.", "Chỉ xuất hiện khi có thỏa thuận.", "Là trách nhiệm đạo đức."], answer: "B" },
+                { question: "Căn cứ chính để truy cứu trách nhiệm pháp lý là gì?", options: ["Hành vi vi phạm pháp luật.", "Yêu cầu của người bị hại.", "Dư luận xã hội.", "Quyết định của cơ quan nhà nước."], answer: "A" },
+                { question: "Thời hạn mà sau khi hết hạn, hành vi vi phạm không còn bị truy cứu trách nhiệm pháp lý gọi là gì?", options: ["Thời hạn giải quyết.", "Thời hiệu truy cứu trách nhiệm pháp lý.", "Thời gian thực hiện hành vi.", "Thời điểm phát sinh hiệu lực."], answer: "B" },
+                { question: "Loại trách nhiệm pháp lý nào nghiêm khắc nhất, do Tòa án áp dụng với người phạm tội?", options: ["Trách nhiệm hành chính.", "Trách nhiệm dân sự.", "Trách nhiệm kỷ luật.", "Trách nhiệm hình sự."], answer: "D" }
+            ],
+            "BỘ ĐỀ 6: TỔNG HỢP 1": [
+                { question: "(Bài 1) Theo quan điểm Mác-Lênin, Nhà nước xuất hiện khi xã hội loài người đã phát triển đến giai đoạn nào?", options: ["Ngay từ khi xã hội loài người hình thành.", "Khi xã hội phát triển đến một giai đoạn nhất định, có sự phân hóa giai cấp và mâu thuẫn không điều hòa được.", "Khi con người bắt đầu biết sử dụng công cụ lao động.", "Khi các tôn giáo lớn ra đời."], answer: "B" },
+                { question: "(Bài 1) Quyền lực nhà nước có được nhờ khả năng kiểm soát về các mặt nào của giai cấp thống trị?", options: ["Kinh tế, chính trị và tư tưởng.", "Văn hóa, xã hội và đạo đức.", "Tôn giáo, tập quán và pháp luật.", "Quân sự, ngoại giao và giáo dục."], answer: "A" },
+                { question: "(Bài 1) Theo luật quốc tế, các nhà nước cần điều kiện gì để tham gia chủ động và hiệu quả vào các mối quan hệ quốc tế?", options: ["Có quân đội mạnh.", "Có nền kinh tế phát triển cao.", "Được sự công nhận của cộng đồng quốc tế về chủ quyền quốc gia.", "Là thành viên của Liên Hợp Quốc."], answer: "C" },
+                { question: "(Bài 1) Học thuyết nào vẫn đang có tầm ảnh hưởng lớn tới tổ chức và hoạt động của các nước dân chủ tư sản?", options: ["Thuyết thần quyền.", "Thuyết gia trưởng.", "Thuyết Khế ước xã hội.", "Thuyết bạo lực."], answer: "C" },
+                { question: "(Bài 1) Trong thời kỳ cộng sản nguyên thủy, yếu tố nào chưa xuất hiện?", options: ["Sự phân công lao động.", "Chế độ tư hữu và sự phân hóa giai cấp.", "Công cụ lao động.", "Tổ chức thị tộc, bộ lạc."], answer: "B" },
+                { question: "(Bài 2) Pháp luật là chuẩn mực, là thước đo của hành vi được hình thành bằng con đường nào?", options: ["Tự phát trong đời sống xã hội.", "Con đường nhà nước và mang tính quyền lực nhà nước.", "Thông qua các hoạt động tôn giáo.", "Do sự thỏa thuận của các cá nhân."], answer: "B" },
+                { question: "(Bài 2) Đặc trưng nào giúp phân biệt pháp luật với các quy phạm xã hội khác như đạo đức, tôn giáo?", options: ["Tính quy phạm phổ biến.", "Tính xác định chặt chẽ về mặt hình thức và tính cưỡng chế (được bảo đảm bằng quyền lực nhà nước).", "Tính xã hội.", "Tính lịch sử."], answer: "B" },
+                { question: "(Bài 2) Pháp luật có phạm vi tác động như thế nào so với các quy phạm xã hội khác?", options: ["Hẹp hơn về không gian và thời gian.", "Rộng lớn cả về không gian và thời gian.", "Chỉ tác động trong phạm vi một cộng đồng nhỏ.", "Chỉ tác động trong một thời gian ngắn."], answer: "B" },
+                { question: "(Bài 2) Theo C. Mác: “Không phải con người sinh ra cho pháp luật, mà...\"?", options: ["Pháp luật sinh ra để cai trị con người.", "Pháp luật sinh ra vì con người.", "Pháp luật sinh ra để bảo vệ nhà nước.", "Pháp luật sinh ra do ý muốn của giai cấp thống trị."], answer: "B" },
+                { question: "(Bài 2) Trong xã hội cộng sản nguyên thủy, cơ sở kinh tế là gì?", options: ["Nền kinh tế sản xuất hàng hóa.", "Nền kinh tế thị trường tự do.", "Nền kinh tế tự nhiên (săn bắt, hái, lượm).", "Chế độ tư hữu về tư liệu sản xuất."], answer: "C" },
+                { question: "(Bài 3) Quy phạm xã hội nào là khuôn mẫu cho hành vi con người, điều chỉnh quan hệ giữa người với người?", options: ["Quy phạm kỹ thuật.", "Quy phạm pháp luật, đạo đức, tập quán, tôn giáo.", "Quy phạm kinh tế.", "Quy phạm tự nhiên."], answer: "B" },
+                { question: "(Bài 3) Yếu tố nào là dấu hiệu đặc trưng để phân biệt quy phạm pháp luật với các quy phạm xã hội khác?", options: ["Tính tự nguyện thực hiện.", "Được đảm bảo thực hiện bởi Nhà nước và mang tính bắt buộc chung.", "Hình thức tản mạn, cục bộ.", "Chỉ được thực hiện dựa trên đức tin."], answer: "B" },
+                { question: "(Bài 3) Quy phạm pháp luật nào quy định trình tự, thủ tục áp dụng pháp luật hoặc truy cứu trách nhiệm pháp lý?", options: ["Quy phạm pháp luật nội dung.", "Quy phạm pháp luật hình thức.", "Quy phạm pháp luật điều chỉnh.", "Quy phạm pháp luật bảo vệ."], answer: "B" },
+                { question: "(Bài 3) Bộ phận nào của quy phạm pháp luật nêu lên điều kiện, hoàn cảnh thực tế mà chủ thể gặp phải?", options: ["Quy định.", "Chế tài.", "Giả định.", "Khách thể."], answer: "C" },
+                { question: "(Bài 3) Bộ phận nào của quy phạm pháp luật nêu lên cách thức xử sự mà chủ thể buộc phải thực hiện hoặc được phép thực hiện?", options: ["Giả định.", "Quy định.", "Chế tài.", "Nội dung."], answer: "B" },
+                { question: "(Bài 4) Quan hệ pháp luật là hình thức thực hiện điều gì trong đời sống xã hội?", options: ["Các quy phạm đạo đức.", "Các quy phạm pháp luật.", "Các tập quán xã hội.", "Các tín điều tôn giáo."], answer: "B" },
+                { question: "(Bài 4) Đặc điểm nổi bật của quan hệ pháp luật so với quan hệ xã hội khác là gì?", options: ["Mang tính tự nguyện hoàn toàn.", "Không mang tính pháp lý.", "Mang tính ý chí và được bảo đảm thực hiện bởi nhà nước.", "Dựa trên quan hệ huyết thống."], answer: "C" },
+                { question: "(Bài 4) Quan hệ pháp luật về thừa kế thuộc loại quan hệ pháp luật nào khi phân loại dựa vào nội dung, tính chất?", options: ["Quan hệ pháp luật hình thức.", "Quan hệ pháp luật thủ tục.", "Quan hệ pháp luật nội dung.", "Quan hệ pháp luật tố tụng."], answer: "C" },
+                { question: "(Bài 4) Điều kiện để cá nhân, tổ chức có khả năng tham gia vào các quan hệ pháp luật được gọi là gì?", options: ["Năng lực chủ thể.", "Quyền pháp lý.", "Nghĩa vụ pháp lý.", "Trách nhiệm pháp lý."], answer: "A" },
+                { question: "(Bài 4) Yếu tố nào là điều kiện cần để chủ thể tham gia quan hệ pháp luật?", options: ["Năng lực hành vi.", "Năng lực pháp luật.", "Độ tuổi.", "Khả năng nhận thức."], answer: "B" },
+                { question: "(Bài 5) Hành vi phù hợp với các quy định của pháp luật được gọi là gì?", options: ["Hành vi vi phạm pháp luật.", "Hành vi trái pháp luật.", "Hành vi hợp pháp.", "Hành vi bất hợp pháp."], answer: "C" },
+                { question: "(Bài 5) Việc người điều khiển xe mô-tô không chạy quá tốc độ cho phép là biểu hiện của hình thức thực hiện pháp luật nào?", options: ["Thi hành pháp luật.", "Sử dụng pháp luật.", "Tuân thủ pháp luật.", "Áp dụng pháp luật."], answer: "C" },
+                { question: "(Bài 5) Việc người điều khiển xe mô-tô phải đội mũ bảo hiểm khi tham gia giao thông là biểu hiện của hình thức thực hiện pháp luật nào?", options: ["Tuân thủ pháp luật.", "Thi hành pháp luật.", "Sử dụng pháp luật.", "Áp dụng pháp luật."], answer: "B" },
+                { question: "(Bài 5) Việc công dân thực hiện quyền tự do đi lại hoặc quyền đăng ký kết hôn là biểu hiện của hình thức thực hiện pháp luật nào?", options: ["Tuân thủ pháp luật.", "Thi hành pháp luật.", "Sử dụng pháp luật.", "Áp dụng pháp luật."], answer: "C" },
+                { question: "(Bài 5) Việc Sở Kế hoạch và Đầu tư thực hiện cấp giấy phép kinh doanh là biểu hiện của hình thức thực hiện pháp luật nào?", options: ["Tuân thủ pháp luật.", "Thi hành pháp luật.", "Sử dụng pháp luật.", "Áp dụng pháp luật."], answer: "D" },
+                { question: "(Bài 1) Nhà nước Cộng hòa XHCN Việt Nam hiện nay được tổ chức và hoạt động dựa trên cơ sở vận dụng học thuyết nào?", options: ["Thuyết thần quyền.", "Thuyết gia trưởng.", "Thuyết khế ước xã hội.", "Học thuyết Mác-Lênin về nhà nước."], answer: "D" },
+                { question: "(Bài 1) Nhà nước nào được coi là nhà nước phúc lợi chung, khi tính xã hội có thể dung hòa hoặc bổ sung với tính giai cấp?", options: ["Nhà nước chủ nô.", "Nhà nước phong kiến.", "Nhà nước tư sản.", "Nhà nước xã hội chủ nghĩa."], answer: "D" },
+                { question: "(Bài 1) Theo tài liệu, kiểu nhà nước đầu tiên xuất hiện ở Việt Nam là kiểu nhà nước nào?", options: ["Nhà nước chiếm hữu nô lệ.", "Nhà nước phong kiến.", "Nhà nước tư sản.", "Nhà nước xã hội chủ nghĩa."], answer: "B" },
+                { question: "(Bài 1) Hình thức chính thể phổ biến ở các kiểu nhà nước chủ nô và nhà nước phong kiến là gì?", options: ["Quân chủ hạn chế.", "Quân chủ chuyên chế.", "Cộng hòa dân chủ.", "Cộng hòa đại nghị."], answer: "B" },
+                { question: "(Bài 1) Ở Việt Nam, theo Hiến pháp năm 2013, nguyên thủ quốc gia là ai?", options: ["Tổng Bí thư.", "Chủ tịch Quốc hội.", "Chủ tịch nước.", "Thủ tướng Chính phủ."], answer: "C" },
+                { question: "(Bài 2) Pháp luật phản ánh ý chí, nội dung kinh tế của ai?", options: ["Giai cấp bị trị.", "Giai cấp thống trị.", "Toàn thể nhân dân.", "Tầng lớp trí thức."], answer: "B" },
+                { question: "(Bài 2) Ưu thế vượt trội của pháp luật so với các quy phạm xã hội khác thể hiện ở thuộc tính nào?", options: ["Tính tự nguyện thực hiện.", "Tính quy phạm phổ biến và tính cưỡng chế.", "Tính cục bộ, địa phương.", "Tính truyền thống lâu đời."], answer: "B" },
+                { question: "(Bài 2) Pháp luật gồm các quy tắc xử sự chung, được ban hành ra thể hiện sự khái quát hóa từ đâu?", options: ["Từ ý muốn chủ quan của người đứng đầu nhà nước.", "Từ rất nhiều trường hợp có tính phổ biến trong xã hội.", "Từ các tín điều tôn giáo.", "Từ các quy tắc đạo đức cá nhân."], answer: "B" },
+                { question: "(Bài 2) Các văn bản như Hiến pháp, bộ luật, luật, nghị định, thông tư thể hiện thuộc tính nào của pháp luật?", options: ["Tính quy phạm phổ biến.", "Tính cưỡng chế.", "Tính xác định và chặt chẽ về mặt hình thức.", "Tính giai cấp."], answer: "C" },
+                { question: "(Bài 2) Nhờ vào thuộc tính nào mà pháp luật phát huy được hiệu lực trong phạm vi toàn xã hội?", options: ["Tính xác định về hình thức.", "Tính quy phạm phổ biến.", "Tính cưỡng chế.", "Tính xã hội."], answer: "C" },
+                { question: "(Bài 3) Căn cứ vào nội dung, tác dụng, quy phạm pháp luật nào có nội dung trực tiếp điều chỉnh hành vi của con người (quyền và nghĩa vụ)?", options: ["Quy phạm pháp luật bảo vệ.", "Quy phạm pháp luật điều chỉnh.", "Quy phạm pháp luật hình thức.", "Quy phạm pháp luật hướng dẫn."], answer: "B" },
+                { question: "(Bài 3) Quy phạm pháp luật nào có phần quy định nêu ra hai hoặc nhiều cách xử sự và cho phép chủ thể tùy nghi lựa chọn?", options: ["Quy phạm pháp luật dứt khoát.", "Quy phạm pháp luật không dứt khoát.", "Quy phạm pháp luật bắt buộc.", "Quy phạm pháp luật cấm đoán."], answer: "B" },
+                { question: "(Bài 3) Quy phạm pháp luật nào quy định cho các chủ thể có khả năng tự chọn cách xử sự?", options: ["Quy phạm pháp luật bắt buộc.", "Quy phạm pháp luật cấm đoán.", "Quy phạm pháp luật cho phép.", "Quy phạm pháp luật dứt khoát."], answer: "C" },
+                { question: "(Bài 3) Bộ phận giả định của quy phạm pháp luật có vai trò gì?", options: ["Nêu lên cách thức xử sự của chủ thể.", "Nêu lên hậu quả pháp lý bất lợi.", "Nêu lên những điều kiện, hoàn cảnh mà chủ thể phải chịu sự tác động của quy phạm pháp luật.", "Nêu lên mục đích của quy phạm pháp luật."], answer: "C" },
+                { question: "(Bài 3) Bộ phận quy định của quy phạm pháp luật có vai trò gì?", options: ["Nêu lên hoàn cảnh, điều kiện.", "Nêu lên biện pháp cưỡng chế nhà nước.", "Nêu lên cách thức xử sự mà chủ thể được phép hoặc buộc phải thực hiện.", "Nêu lên chủ thể có thẩm quyền áp dụng."], answer: "C" },
+                { question: "(Bài 4) Năng lực pháp luật của chủ thể có tính bình đẳng nghĩa là gì?", options: ["Mọi chủ thể trong xã hội đều có quyền và nghĩa vụ như nhau.", "Các chủ thể cùng điều kiện hay cùng loại có các quyền và nghĩa vụ pháp lý như nhau không phân biệt dân tộc, tôn giáo...", "Công dân và người nước ngoài có quyền và nghĩa vụ hoàn toàn giống nhau.", "Năng lực pháp luật không thể bị hạn chế trong bất kỳ trường hợp nào."], answer: "B" },
+                { question: "(Bài 4) Yếu tố nào là tiền đề của năng lực hành vi pháp lý?", options: ["Độ tuổi.", "Khả năng nhận thức.", "Năng lực pháp luật.", "Tình trạng sức khỏe."], answer: "C" },
+                { question: "(Bài 4) Việc xác định năng lực chủ thể của công dân chủ yếu dựa vào các giấy tờ nào?", options: ["Bằng cấp chuyên môn.", "Giấy tờ chứng minh tài sản.", "Giấy tờ hộ tịch (giấy khai sinh, thẻ căn cước, giấy chứng nhận kết hôn...).", "Hợp đồng lao động."], answer: "C" },
+                { question: "(Bài 4) Pháp nhân thương mại là pháp nhân có mục tiêu chính là gì?", options: ["Thực hiện các hoạt động công ích.", "Tìm kiếm lợi nhuận và lợi nhuận được chia cho các thành viên.", "Bảo vệ quyền lợi của người lao động.", "Thực hiện chức năng quản lý nhà nước."], answer: "B" },
+                { question: "(Bài 4) Trong quan hệ pháp luật mang tính đối ứng, quyền của bên này là gì của bên kia?", options: ["Quyền của bên kia.", "Nghĩa vụ của bên kia.", "Trách nhiệm của bên kia.", "Lợi ích của bên kia."], answer: "B" },
+                { question: "(Bài 5) Áp dụng pháp luật được tiến hành theo nguyên tắc nào để đảm bảo tính công bằng, chính xác?", options: ["Theo ý chí chủ quan của người áp dụng.", "Theo trình tự, thủ tục luật định chặt chẽ.", "Dựa trên dư luận xã hội.", "Dựa trên các quy phạm đạo đức."], answer: "B" },
+                { question: "(Bài 5) Khi cần áp dụng các biện pháp cưỡng chế nhà nước dù không có vi phạm pháp luật (ví dụ: cưỡng chế giải phóng mặt bằng) là trường hợp nào của áp dụng pháp luật?", options: ["Khi xảy ra tranh chấp.", "Khi cần áp dụng chế tài.", "Khi nhà nước thấy cần kiểm tra, giám sát.", "Khi cần áp dụng các biện pháp cưỡng chế nhà nước trong các trường hợp khác."], answer: "D" },
+                { question: "(Bài 5) Giai đoạn nào trong áp dụng pháp luật đòi hỏi thu thập đầy đủ, chính xác thông tin về sự kiện?", options: ["Giai đoạn 1: Phân tích và đánh giá sự kiện thực tế.", "Giai đoạn 2: Lựa chọn quy phạm pháp luật.", "Giai đoạn 3: Ra quyết định áp dụng pháp luật.", "Giai đoạn 4: Tổ chức thực hiện quyết định."], answer: "A" },
+                { question: "(Bài 5) Dấu hiệu nào là bắt buộc phải có trong mọi vi phạm pháp luật?", options: ["Động cơ vụ lợi.", "Mục đích chống đối xã hội.", "Hành vi trái pháp luật và có lỗi.", "Hậu quả thiệt hại về vật chất."], answer: "C" },
+                { question: "(Bài 5) Trách nhiệm pháp lý xuất hiện khi nào?", options: ["Khi chủ thể đủ 18 tuổi.", "Khi có vi phạm pháp luật hoặc khi xảy ra thiệt hại do các nguyên nhân khác mà pháp luật quy định.", "Khi chủ thể tham gia quan hệ pháp luật.", "Khi nhà nước ban hành pháp luật."], answer: "B" }
+            ],
+            "BỘ ĐỀ 7: TỔNG HỢP 2": [
+                { question: "(Bài 1) Trong nhà nước chủ nô, nô lệ được coi là gì?", options: ["Công dân hạng hai.", "Người làm thuê tự do.", "Tài sản thuộc sở hữu của chủ nô.", "Thành viên của cộng đồng."], answer: "C" },
+                { question: "(Bài 1) Do mâu thuẫn giai cấp gay gắt, bộ máy nhà nước của nhà nước chủ nô chủ yếu là gì?", options: ["Bộ máy hành chính dân sự.", "Bộ máy quân sự.", "Hệ thống tòa án độc lập.", "Nghị viện dân cử."], answer: "B" },
+                { question: "(Bài 1) Phương pháp quản lý của nhà nước chủ nô thiên về điều gì?", options: ["Thuyết phục, giáo dục.", "Thỏa thuận, hòa giải.", "Cưỡng chế, đàn áp.", "Dân chủ, tự do."], answer: "C" },
+                { question: "(Bài 1) Về mặt kinh tế, nhà nước phong kiến tồn tại dựa trên chế độ sở hữu nào?", options: ["Sở hữu toàn dân đối với ruộng đất.", "Sở hữu của chủ nô đối với nô lệ.", "Sở hữu ruộng đất của vua quan, quý tộc, địa chủ.", "Sở hữu tư nhân đối với tư liệu sản xuất công nghiệp."], answer: "C" },
+                { question: "(Bài 1) Trong nhà nước phong kiến tồn tại sự mâu thuẫn, đối kháng gay gắt giữa hai giai cấp cơ bản nào?", options: ["Chủ nô và nô lệ.", "Địa chủ và nông dân.", "Tư sản và vô sản.", "Công nhân và nông dân."], answer: "B" },
+                { question: "(Bài 1) Tầng lớp nào trong xã hội phong kiến có số phận không khác gì nô lệ do phải bán thân, ở đợ?", options: ["Thương nhân.", "Thợ thủ công.", "Nông nô.", "Trí thức."], answer: "C" },
+                { question: "(Bài 1) So với bộ máy nhà nước chủ nô, bộ máy nhà nước phong kiến đã hoàn thiện hơn với sự xuất hiện của các cơ quan nào?", options: ["Nghị viện hai viện.", "Tòa án hiến pháp.", "Các cơ quan quản lý theo lĩnh vực (ví dụ: sáu bộ).", "Chính phủ liên hiệp."], answer: "C" },
+                { question: "(Bài 1) Kiểu nhà nước nào tồn tại dựa trên chế độ sở hữu tư nhân đối với các tư liệu sản xuất quan trọng trong nền kinh tế thị trường?", options: ["Nhà nước chủ nô.", "Nhà nước phong kiến.", "Nhà nước tư sản.", "Nhà nước XHCN."], answer: "C" },
+                { question: "(Bài 1) Kiểu nhà nước tư sản bảo vệ lợi ích của giai cấp nào?", options: ["Giai cấp vô sản.", "Giai cấp nông dân.", "Giai cấp tư sản.", "Giai cấp địa chủ."], answer: "C" },
+                { question: "(Bài 1) Trong nhà nước tư sản, giai cấp vô sản (công nhân) bị bóc lột bằng hình thức nào?", options: ["Bị coi là tài sản của chủ nô.", "Phải nộp địa tô cho địa chủ.", "Bị chiếm đoạt giá trị thặng dư.", "Bị buộc phải lao động công ích."], answer: "C" },
+                { question: "(Bài 2) Chức năng bảo vệ của pháp luật thể hiện việc pháp luật luôn tạo ra và bảo đảm điều gì?", options: ["Trật tự xã hội luôn được ổn định và bền vững.", "Lợi ích tối đa cho giai cấp thống trị.", "Sự phát triển kinh tế nhanh chóng.", "Sự tự do cá nhân không giới hạn."], answer: "A" },
+                { question: "(Bài 2) Chức năng nào của pháp luật được thực hiện thông qua quá trình tác động tới ý thức và tâm lý của con người?", options: ["Chức năng điều chỉnh.", "Chức năng bảo vệ.", "Chức năng giáo dục.", "Chức năng quản lý."], answer: "C" },
+                { question: "(Bài 2) Mục đích của chức năng giáo dục là gì?", options: ["Xử lý các hành vi vi phạm.", "Xác định quyền và nghĩa vụ của chủ thể.", "Hình thành ý thức pháp luật, hướng con người tới cách xử sự phù hợp với quy định pháp luật.", "Điều chỉnh các quan hệ kinh tế."], answer: "C" },
+                { question: "(Bài 2) Yếu tố nào là nền móng cho hành vi hợp pháp của chủ thể?", options: ["Quyền lực nhà nước.", "Biện pháp cưỡng chế.", "Ý thức pháp luật.", "Hệ thống pháp luật."], answer: "C" },
+                { question: "(Bài 2) Vai trò nào của pháp luật thể hiện việc nó là phương tiện quan trọng nhất để nhà nước thực hiện chức năng quản lý mọi mặt đời sống xã hội?", options: ["Pháp luật là phương tiện bảo vệ các quyền, lợi ích hợp pháp.", "Pháp luật là phương tiện chủ yếu để Nhà nước quản lý các lĩnh vực của đời sống xã hội.", "Pháp luật là cơ sở để thiết lập, củng cố quyền lực nhà nước.", "Pháp luật góp phần tạo dựng những quan hệ mới."], answer: "B" },
+                { question: "(Bài 2) Điều 8 của Hiến pháp năm 2013 khẳng định Nhà nước quản lý xã hội bằng gì?", options: ["Đạo đức và tập quán.", "Ý chí của người đứng đầu.", "Hiến pháp và pháp luật.", "Các chính sách kinh tế."], answer: "C" },
+                { question: "(Bài 2) Pháp luật quy định điều gì để bảo vệ quyền và lợi ích hợp pháp của các cá nhân, tổ chức?", options: ["Các quyền và nghĩa vụ cơ bản của công dân, quyền và nghĩa vụ pháp lý của các chủ thể.", "Các biện pháp trừng phạt nghiêm khắc.", "Các chính sách ưu đãi cho giai cấp thống trị.", "Các quy tắc đạo đức xã hội."], answer: "A" },
+                { question: "(Bài 2) Pháp luật còn quy định điều gì về các cơ quan nhà nước và công chức nhà nước để chống thái độ vô trách nhiệm, quan liêu?", options: ["Quyền hạn vô hạn.", "Chức năng, nhiệm vụ, trách nhiệm.", "Chế độ đãi ngộ đặc biệt.", "Quyền miễn trừ trách nhiệm."], answer: "B" },
+                { question: "(Bài 2) Để bộ máy nhà nước hoạt động có hiệu quả, cần phải xác định đúng chức năng, thẩm quyền, trách nhiệm của mỗi cơ quan trên cơ sở nào?", options: ["Ý chí của người lãnh đạo.", "Truyền thống lịch sử.", "Quy định của pháp luật.", "Yêu cầu của thực tiễn."], answer: "C" },
+                { question: "(Bài 2) Nếu quy định của pháp luật chưa đầy đủ, đồng bộ để làm cơ sở cho việc hoàn thiện bộ máy nhà nước thì dễ dẫn đến tình trạng gì?", options: ["Hoạt động hiệu quả, minh bạch cao.", "Tình trạng hoạt động trùng lặp, chồng chéo, kém hiệu quả.", "Quyền lực nhà nước được tăng cường.", "Dễ dàng xác định trách nhiệm khi có vi phạm."], answer: "B" },
+                { question: "(Bài 3) Văn bản quy phạm pháp luật là gì?", options: ["Văn bản do bất kỳ cơ quan nào ban hành.", "Văn bản có chứa quy phạm pháp luật, được ban hành theo đúng thẩm quyền, hình thức, trình tự, thủ tục do pháp luật quy định.", "Văn bản chỉ áp dụng một lần cho một vụ việc cụ thể.", "Văn bản không chứa quy phạm pháp luật nhưng do cơ quan có thẩm quyền ban hành."], answer: "B" },
+                { question: "(Bài 3) Một văn bản có chứa quy phạm pháp luật nhưng được ban hành không đúng thẩm quyền, hình thức, trình tự, thủ tục thì có phải là văn bản quy phạm pháp luật không?", options: ["Có, miễn là có chứa quy phạm pháp luật.", "Có, nếu nội dung hợp lý.", "Không phải là văn bản quy phạm pháp luật.", "Tùy thuộc vào cơ quan ban hành."], answer: "C" },
+                { question: "(Bài 3) Đặc điểm đầu tiên của văn bản quy phạm pháp luật là gì?", options: ["Được áp dụng nhiều lần trong cuộc sống.", "Tên gọi theo quy định pháp luật.", "Nội dung chứa đựng những quy phạm pháp luật.", "Do cơ quan nhà nước có thẩm quyền ban hành."], answer: "C" },
+                { question: "(Bài 3) Văn bản quy phạm pháp luật phải do ai ban hành hoặc phối hợp ban hành?", options: ["Mọi tổ chức, cá nhân.", "Cơ quan nhà nước có thẩm quyền.", "Các tổ chức chính trị - xã hội.", "Doanh nghiệp nhà nước."], answer: "B" },
+                { question: "(Bài 3) Văn bản quy phạm pháp luật được áp dụng như thế nào trong cuộc sống?", options: ["Chỉ áp dụng một lần.", "Áp dụng nhiều lần.", "Áp dụng tùy nghi.", "Chỉ áp dụng khi có sự kiện pháp lý xảy ra."], answer: "B" },
+                { question: "(Bài 3) Yếu tố nào sau đây là đặc điểm của văn bản quy phạm pháp luật?", options: ["Trình tự, thủ tục ban hành không cần theo quy định pháp luật.", "Tên gọi tùy thuộc vào cơ quan ban hành tự đặt.", "Tên gọi, trình tự, thủ tục ban hành theo quy định pháp luật.", "Nội dung không cần chứa quy phạm pháp luật."], answer: "C" },
+                { question: "(Bài 3) Theo Luật Ban hành văn bản quy phạm pháp luật năm 2015 (sửa đổi năm 2020), hệ thống văn bản quy phạm pháp luật ở Việt Nam gồm bao nhiêu loại được liệt kê?", options: ["10 loại.", "12 loại.", "15 loại.", "16 loại."], answer: "D" },
+                { question: "(Bài 3) Văn bản nào có vị trí cao nhất trong hệ thống văn bản quy phạm pháp luật Việt Nam?", options: ["Bộ luật.", "Luật.", "Hiến pháp.", "Nghị quyết của Quốc hội."], answer: "C" },
+                { question: "(Bài 3) Quốc hội ban hành những loại văn bản quy phạm pháp luật nào?", options: ["Pháp lệnh, Nghị định.", "Lệnh, Quyết định.", "Bộ luật, luật, nghị quyết.", "Thông tư, Chỉ thị."], answer: "C" },
+                { question: "(Bài 3) Ủy ban thường vụ Quốc hội ban hành những loại văn bản quy phạm pháp luật nào?", options: ["Luật, Nghị quyết.", "Pháp lệnh, nghị quyết.", "Nghị định, Quyết định.", "Lệnh, Thông tư."], answer: "B" },
+                { question: "(Bài 4) Các chủ thể quan hệ pháp luật có thể thỏa thuận thêm các quyền và nghĩa vụ khác ngoài quy định của pháp luật không?", options: ["Không, chỉ được thực hiện đúng theo quy phạm pháp luật.", "Có, một cách tự do tuyệt đối.", "Có, trong khuôn khổ pháp luật cho phép (miễn sao không vi phạm điều cấm của luật).", "Chỉ có thể thỏa thuận nếu được cơ quan nhà nước cho phép."], answer: "C" },
+                { question: "(Bài 4) Quyền pháp lý của chủ thể quan hệ pháp luật là gì?", options: ["Cách thức xử sự mà chủ thể bắt buộc phải thực hiện.", "Khả năng xử sự của chủ thể được thực hiện theo quy định của pháp luật.", "Hậu quả bất lợi mà chủ thể phải gánh chịu.", "Lợi ích vật chất mà chủ thể đạt được."], answer: "B" },
+                { question: "(Bài 4) Quyền pháp lý của chủ thể được thể hiện ở khía cạnh nào sau đây?", options: ["Bắt buộc phải tiến hành một hành vi nhất định.", "Phải chịu trách nhiệm pháp lý khi vi phạm.", "Khả năng lựa chọn cách xử sự nhất định phù hợp với quy định của pháp luật.", "Phải kiềm chế không thực hiện một số hành vi."], answer: "C" },
+                { question: "(Bài 4) Quyền pháp lý của chủ thể còn thể hiện ở khả năng nào?", options: ["Yêu cầu các chủ thể có liên quan thực hiện đầy đủ nghĩa vụ của họ.", "Tự mình áp dụng biện pháp cưỡng chế đối với bên kia.", "Thay đổi nội dung của quy phạm pháp luật.", "Trốn tránh thực hiện nghĩa vụ của mình."], answer: "A" },
+                { question: "(Bài 4) Khi quyền chủ thể bị vi phạm, chủ thể có khả năng gì?", options: ["Tự mình xử lý bên vi phạm bằng mọi cách.", "Yêu cầu các cơ quan nhà nước có thẩm quyền can thiệp hoặc áp dụng các biện pháp cưỡng chế cần thiết.", "Chấp nhận sự vi phạm đó.", "Yêu cầu nhà nước bồi thường cho mình."], answer: "B" },
+                { question: "(Bài 4) Nghĩa vụ pháp lý của chủ thể quan hệ pháp luật là gì?", options: ["Khả năng xử sự mà chủ thể được lựa chọn thực hiện.", "Cách thức xử sự mà chủ thể bắt buộc phải thực hiện.", "Lợi ích mà chủ thể mong muốn đạt được.", "Hành vi mà chủ thể được phép làm."], answer: "B" },
+                { question: "(Bài 4) Nghĩa vụ pháp lý của chủ thể được thể hiện ở khía cạnh chủ yếu nào?", options: ["Lựa chọn cách xử sự phù hợp.", "Yêu cầu bên kia thực hiện nghĩa vụ.", "Cách thức xử sự bắt buộc phải tiến hành nhằm đáp ứng quyền của chủ thể kia.", "Yêu cầu cơ quan nhà nước bảo vệ quyền lợi."], answer: "C" },
+                { question: "(Bài 4) Trong quan hệ pháp luật mang tính đối ứng, quyền của bên này là gì của bên kia?", options: ["Quyền của bên kia.", "Nghĩa vụ của bên kia.", "Trách nhiệm của bên kia.", "Lợi ích của bên kia."], answer: "B" },
+                { question: "(Bài 4) Chủ thể phải gánh chịu điều gì khi không thực hiện hoặc thực hiện không đúng nghĩa vụ pháp lý của mình?", options: ["Sự phê phán của dư luận xã hội.", "Trách nhiệm đạo đức.", "Trách nhiệm pháp lý.", "Sự trừng phạt của tôn giáo."], answer: "C" },
+                { question: "(Bài 4) Khách thể của quan hệ pháp luật là gì?", options: ["Các chủ thể tham gia quan hệ pháp luật.", "Các quyền và nghĩa vụ pháp lý.", "Những lợi ích vật chất hoặc tinh thần mà các chủ thể tham gia quan hệ pháp luật mong muốn đạt được.", "Sự kiện pháp lý làm phát sinh quan hệ."], answer: "C" },
+                { question: "(Bài 5) Hình thức lỗi nào mà đối tượng nhận thức rõ hành vi là nguy hiểm, thấy trước hậu quả, tuy không mong muốn nhưng để mặc cho hậu quả xảy ra?", options: ["Lỗi cố ý trực tiếp.", "Lỗi cố ý gián tiếp.", "Lỗi vô ý vì quá tự tin.", "Lỗi vô ý do cẩu thả."], answer: "B" },
+                { question: "(Bài 5) Hình thức lỗi nào mà đối tượng thấy trước hậu quả nguy hiểm nhưng tin rằng hậu quả sẽ không xảy ra hoặc có thể ngăn chặn được?", options: ["Lỗi cố ý trực tiếp.", "Lỗi cố ý gián tiếp.", "Lỗi vô ý vì quá tự tin.", "Lỗi vô ý do cẩu thả."], answer: "C" },
+                { question: "(Bài 5) Hình thức lỗi nào mà đối tượng do cẩu thả nên không thấy trước hành vi của mình có thể gây ra hậu quả nguy hiểm, mặc dù phải thấy trước và có thể thấy trước?", options: ["Lỗi cố ý trực tiếp.", "Lỗi cố ý gián tiếp.", "Lỗi vô ý vì quá tự tin.", "Lỗi vô ý do cẩu thả."], answer: "D" },
+                { question: "(Bài 5) Dấu hiệu nào thể hiện khả năng của đối tượng nhận thức và kiểm soát hành vi của mình, sẵn sàng chịu trách nhiệm pháp lý về hành vi đó?", options: ["Dấu hiệu hành vi.", "Dấu hiệu trái pháp luật.", "Dấu hiệu lỗi.", "Dấu hiệu năng lực trách nhiệm pháp lý."], answer: "D" },
+                { question: "(Bài 5) Đối với tổ chức, năng lực trách nhiệm pháp lý phát sinh từ thời điểm nào?", options: ["Từ thời điểm tổ chức bắt đầu hoạt động.", "Từ thời điểm tổ chức đó được thành lập.", "Từ thời điểm người đứng đầu được bổ nhiệm.", "Từ thời điểm tổ chức có lợi nhuận."], answer: "B" },
+                { question: "(Bài 5) Đối với cá nhân, năng lực trách nhiệm pháp lý phát sinh căn cứ vào yếu tố nào?", options: ["Địa vị xã hội và tài sản.", "Trình độ học vấn.", "Độ tuổi và khả năng nhận thức, điều khiển hành vi.", "Dân tộc và tôn giáo."], answer: "C" },
+                { question: "(Bài 5) Cấu thành của vi phạm pháp luật bao gồm những yếu tố nào?", options: ["Giả định, Quy định, Chế tài.", "Mặt khách quan, Mặt chủ quan, Chủ thể, Khách thể.", "Lỗi, Động cơ, Mục đích, Hậu quả.", "Hành vi, Hậu quả, Mối quan hệ nhân quả."], answer: "B" },
+                { question: "(Bài 5) Mặt khách quan của vi phạm pháp luật bao gồm những yếu tố nào?", options: ["Lỗi, động cơ, mục đích.", "Hành vi trái pháp luật, thiệt hại cho xã hội, mối quan hệ nhân quả, thời gian, địa điểm, công cụ...", "Độ tuổi, khả năng nhận thức của chủ thể.", "Các quan hệ xã hội bị xâm hại."], answer: "B" },
+                { question: "(Bài 5) Yếu tố nào là điểm khởi đầu quan trọng nhất trong mặt khách quan để truy cứu trách nhiệm pháp lý?", options: ["Thiệt hại gây ra.", "Hành vi trái pháp luật.", "Công cụ, phương tiện thực hiện.", "Thời gian, địa điểm."], answer: "B" },
+                { question: "(Bài 5) Yếu tố nào là căn cứ chính để xác định trách nhiệm pháp lý, theo đó người vi phạm chỉ chịu trách nhiệm với thiệt hại do hành vi của họ gây ra trực tiếp?", options: ["Mức độ thiệt hại.", "Mối quan hệ nhân quả giữa hành vi trái pháp luật và thiệt hại.", "Tính chất của hành vi.", "Phương pháp thực hiện hành vi."], answer: "B" }
+            ],
+             "BỘ ĐỀ 8: TỔNG HỢP 3": [
+                { question: "(Bài 1) So với kiểu nhà nước phong kiến, nhà nước tư sản có điểm tiến bộ nào?", options: ["Duy trì chế độ quân chủ chuyên chế.", "Tập trung quyền lực vào tay nhà vua.", "Đảm bảo quyền bình đẳng, tự do dân chủ, tự do cá nhân rộng rãi.", "Xóa bỏ hoàn toàn chế độ tư hữu."], answer: "C" },
+                { question: "(Bài 1) Bộ máy nhà nước tư sản được tổ chức phân chia thành các hệ thống cơ quan nào?", options: ["Hội đồng thị tộc và tù trưởng.", "Vua và các bộ (Lại, Hộ, Lễ, Binh, Hình, Công).", "Cơ quan lập pháp, hành pháp và tư pháp.", "Quốc hội và Chính phủ (không có tư pháp độc lập)."], answer: "C" },
+                { question: "(Bài 1) Nhà nước XHCN xuất hiện đầu thế kỷ XX, sau sự kiện lịch sử nào?", options: ["Cách mạng tư sản Pháp.", "Cách mạng Tháng Mười Nga.", "Chiến tranh thế giới thứ nhất.", "Sự sụp đổ của chế độ phong kiến Trung Hoa."], answer: "B" },
+                { question: "(Bài 1) Về mặt kinh tế, nhà nước xã hội chủ nghĩa tồn tại dựa trên chế độ sở hữu nào?", options: ["Chế độ sở hữu tư nhân tư bản chủ nghĩa.", "Chế độ sở hữu của địa chủ về ruộng đất.", "Chế độ sở hữu toàn dân đối với các tư liệu sản xuất cơ bản.", "Chế độ chiếm hữu nô lệ."], answer: "C" },
+                { question: "(Bài 1) Nền tảng giai cấp của nhà nước xã hội chủ nghĩa là gì?", options: ["Giai cấp tư sản.", "Giai cấp địa chủ, quý tộc.", "Giai cấp vô sản (liên minh công - nông - trí thức).", "Giai cấp chủ nô."], answer: "C" },
+                { question: "(Bài 1) Chức năng quan trọng nhất của nhà nước xã hội chủ nghĩa là gì?", options: ["Bảo vệ chế độ tư hữu về tư liệu sản xuất.", "Bảo vệ lợi ích của những người dân lao động, chống lại áp bức, bóc lột.", "Tiến hành chiến tranh xâm lược, mở rộng lãnh thổ.", "Duy trì đặc quyền, đặc lợi của giai cấp thống trị."], answer: "B" },
+                { question: "(Bài 1) Tổ chức bộ máy nhà nước XHCN dựa trên nguyên tắc nào?", options: ["Phân quyền tam lập (checks and balances).", "Tập quyền và các cơ quan dân cử.", "Thế tập quyền lực.", "Thần quyền."], answer: "B" },
+                { question: "(Bài 1) Trong bộ máy nhà nước XHCN, cơ quan nào được xác định là các cơ quan quyền lực nhà nước?", options: ["Chính phủ và các bộ.", "Tòa án và Viện kiểm sát.", "Những cơ quan do nhân dân trực tiếp bầu ra.", "Quân đội và công an."], answer: "C" },
+                { question: "(Bài 1) Nhận định nào sau đây là đúng về sự xuất hiện của các kiểu nhà nước ở các khu vực khác nhau?", options: ["Mọi xã hội đều phải trải qua đầy đủ bốn kiểu nhà nước theo thứ tự.", "Sự xuất hiện của các kiểu nhà nước ở từng khu vực là khác nhau, không phải xã hội nào cũng trải qua đầy đủ các kiểu nhà nước đó.", "Kiểu nhà nước đầu tiên ở mọi quốc gia đều là nhà nước chủ nô.", "Nhà nước XHCN là kiểu nhà nước phổ biến nhất hiện nay trên thế giới."], answer: "B" },
+                { question: "(Bài 1) Hình thức nhà nước là khái niệm chung để chỉ điều gì?", options: ["Bản chất giai cấp của nhà nước.", "Phương hướng hoạt động chủ yếu của nhà nước.", "Cách thức tổ chức các cơ quan nhà nước và phương pháp thực thi quyền lực nhà nước.", "Điều kiện kinh tế - xã hội của nhà nước."], answer: "C" },
+                { question: "(Bài 2) Pháp luật có tính chất gì thể hiện khả năng dự đoán những thay đổi, định hướng cho sự phát triển của các quan hệ xã hội?", options: ["Tính cụ thể.", "Tính tiên phong (tính tiên liệu).", "Tính cưỡng chế.", "Tính quy phạm."], answer: "B" },
+                { question: "(Bài 2) Một quốc gia có hệ thống pháp luật đầy đủ, hoàn thiện, ổn định sẽ tạo cơ sở cho việc gì trong quan hệ đối ngoại?", options: ["Can thiệp vào công việc nội bộ của quốc gia khác.", "Thiết lập mối quan hệ ngoại giao, tạo niềm tin cho các quốc gia khác.", "Áp đặt các chính sách kinh tế lên đối tác.", "Tránh né các cam kết quốc tế."], answer: "B" },
+                { question: "(Bài 2) Khái niệm Kiểu pháp luật là gì?", options: ["Hình thức biểu hiện ra bên ngoài của pháp luật.", "Tổng thể những dấu hiệu (đặc điểm) cơ bản, đặc thù của pháp luật, thể hiện bản chất giai cấp và điều kiện tồn tại của pháp luật trong một hình thái kinh tế - xã hội nhất định.", "Hệ thống các văn bản quy phạm pháp luật.", "Các chức năng cơ bản của pháp luật."], answer: "B" },
+                { question: "(Bài 2) Việc phân định kiểu pháp luật dựa trên cơ sở nào?", options: ["Hình thức chính thể của nhà nước.", "Hình thái kinh tế - xã hội và bản chất của nhà nước.", "Trình độ phát triển văn hóa.", "Diện tích lãnh thổ và dân số."], answer: "B" },
+                { question: "(Bài 2) Lịch sử tồn tại của pháp luật là lịch sử thay thế của các kiểu pháp luật, với đặc điểm gì?", options: ["Kiểu pháp luật sau bao giờ cũng kém tiến bộ hơn kiểu pháp luật trước.", "Các kiểu pháp luật tồn tại song song, không thay thế nhau.", "Kiểu pháp luật sau bao giờ cũng tiến bộ hơn kiểu pháp luật trước.", "Sự thay thế mang tính chủ quan."], answer: "C" },
+                { question: "(Bài 2) Tương ứng với bốn hình thái kinh tế - xã hội có giai cấp thì có mấy kiểu pháp luật?", options: ["Ba.", "Bốn.", "Năm.", "Sáu."], answer: "B" },
+                { question: "(Bài 2) Pháp luật chủ nô là công cụ bảo vệ chế độ nào?", options: ["Chế độ phong kiến.", "Chế độ chiếm hữu tư nhân của giai cấp chủ nô.", "Chế độ tư bản chủ nghĩa.", "Chế độ xã hội chủ nghĩa."], answer: "B" },
+                { question: "(Bài 2) Đặc điểm của pháp luật chủ nô là gì?", options: ["Công khai quy định về quyền bình đẳng.", "Công khai quy định về chế độ bóc lột và đàn áp của chủ nô đối với nô lệ; thừa nhận quyền hạn vô hạn của chủ nô.", "Bảo vệ quyền lợi của nô lệ.", "Thể hiện tính dân chủ rộng rãi."], answer: "B" },
+                { question: "(Bài 2) Pháp luật phong kiến thể hiện ý chí của giai cấp nào?", options: ["Giai cấp nông dân.", "Giai cấp tư sản.", "Giai cấp địa chủ, phong kiến.", "Giai cấp chủ nô."], answer: "C" },
+                { question: "(Bài 2) Đặc điểm của pháp luật phong kiến là gì?", options: ["Bảo vệ chế độ tư hữu về tư liệu sản xuất công nghiệp.", "Công khai tuyên bố quyền bình đẳng cho mọi người.", "Phân chia xã hội thành những đẳng cấp khác nhau, công khai tuyên bố đặc quyền riêng cho mỗi đẳng cấp.", "Quy định những hình phạt nhân đạo."], answer: "C" },
+                { question: "(Bài 3) Chủ tịch nước ban hành những loại văn bản quy phạm pháp luật nào?", options: ["Nghị quyết, Nghị định.", "Luật, Pháp lệnh.", "Lệnh, quyết định.", "Thông tư, Chỉ thị."], answer: "C" },
+                { question: "(Bài 3) Chính phủ ban hành văn bản quy phạm pháp luật nào?", options: ["Luật.", "Pháp lệnh.", "Nghị định.", "Thông tư."], answer: "C" },
+                { question: "(Bài 3) Thủ tướng Chính phủ ban hành văn bản quy phạm pháp luật nào?", options: ["Nghị định.", "Nghị quyết.", "Quyết định.", "Thông tư."], answer: "C" },
+                { question: "(Bài 3) Hội đồng Thẩm phán Tòa án nhân dân tối cao ban hành văn bản quy phạm pháp luật nào?", options: ["Thông tư.", "Quyết định.", "Nghị quyết.", "Luật."], answer: "C" },
+                { question: "(Bài 3) Bộ trưởng, Thủ trưởng cơ quan ngang bộ ban hành văn bản quy phạm pháp luật nào?", options: ["Nghị định.", "Quyết định.", "Nghị quyết.", "Thông tư."], answer: "D" },
+                { question: "(Bài 3) Tổng Kiểm toán nhà nước ban hành văn bản quy phạm pháp luật nào?", options: ["Thông tư.", "Quyết định.", "Nghị quyết.", "Luật."], answer: "B" },
+                { question: "(Bài 3) Theo quy định hiện hành được nêu trong tài liệu, có được ban hành thông tư liên tịch giữa các Bộ trưởng, Thủ trưởng cơ quan ngang bộ không?", options: ["Có, trong mọi trường hợp.", "Có, nếu được Thủ tướng đồng ý.", "Không ban hành.", "Có, để hướng dẫn thi hành luật."], answer: "C" },
+                { question: "(Bài 3) Hội đồng nhân dân cấp tỉnh ban hành văn bản quy phạm pháp luật nào?", options: ["Quyết định.", "Nghị quyết.", "Thông tư.", "Luật."], answer: "B" },
+                { question: "(Bài 3) Ủy ban nhân dân cấp tỉnh ban hành văn bản quy phạm pháp luật nào?", options: ["Nghị quyết.", "Quyết định.", "Chỉ thị.", "Thông báo."], answer: "B" },
+                { question: "(Bài 3) Thời điểm có hiệu lực của văn bản quy phạm pháp luật được quy định ở đâu?", options: ["Trong Hiến pháp.", "Trong Luật Ban hành văn bản QPPL.", "Tại chính văn bản đó.", "Do Chính phủ quyết định sau khi ban hành."], answer: "C" },
+                { question: "(Bài 4) Khách thể của quan hệ pháp luật là yếu tố có vai trò gì?", options: ["Quy định quyền và nghĩa vụ của các bên.", "Thúc đẩy chủ thể tham gia vào quan hệ pháp luật.", "Đảm bảo thực hiện quan hệ pháp luật.", "Xác định năng lực của chủ thể."], answer: "B" },
+                { question: "(Bài 4) Những 'cái' mà chủ thể muốn đạt trực tiếp khi tham gia vào quan hệ pháp luật có thể là gì?", options: ["Tài sản, hành vi, giá trị nhân thân, giá trị tinh thần...", "Chỉ là lợi ích vật chất.", "Chỉ là lợi ích tinh thần.", "Quyền lực nhà nước."], answer: "A" },
+                { question: "(Bài 4) Sự kiện pháp lý là gì?", options: ["Hành vi hợp pháp của chủ thể.", "Những điều kiện, hoàn cảnh, tình huống của đời sống thực tế mà sự xuất hiện hay mất đi của chúng gắn với việc phát sinh, thay đổi hoặc chấm dứt quan hệ pháp luật.", "Những giả định trong quy phạm pháp luật.", "Những lợi ích mà chủ thể hướng tới."], answer: "B" },
+                { question: "(Bài 4) Sự kiện pháp lý đóng vai trò gì giữa quy phạm pháp luật và quan hệ pháp luật?", options: ["Là nội dung của quan hệ pháp luật.", "Là chủ thể của quan hệ pháp luật.", "Là cầu nối giữa quy phạm pháp luật (mô hình) và quan hệ pháp luật (thực tế).", "Là hình thức của pháp luật."], answer: "C" },
+                { question: "(Bài 4) Đặc điểm của sự kiện pháp lý là gì?", options: ["Là những điều kiện, hoàn cảnh mang tính giả định trên giấy tờ.", "Là những tưởng tượng của con người.", "Là những điều kiện, hoàn cảnh, tình huống của đời sống thực tế.", "Không nhất thiết phải được pháp luật quy định."], answer: "C" },
+                { question: "(Bài 4) Đặc điểm thứ hai của sự kiện pháp lý là gì?", options: ["Phải làm phát sinh hậu quả trên thực tế.", "Phải được pháp luật quy định phát sinh hệ quả pháp lý (phát sinh, thay đổi hoặc chấm dứt quan hệ pháp luật).", "Phải phù hợp với ý chí của các bên tham gia.", "Phải là hiện tượng tự nhiên."], answer: "B" },
+                { question: "(Bài 4) Loại sự kiện pháp lý nào là những hiện tượng tự nhiên xảy ra ngoài ý chí chủ quan của con người?", options: ["Hành vi pháp lý.", "Sự biến pháp lý.", "Xử sự pháp lý.", "Quyết định của cơ quan nhà nước."], answer: "B" },
+                { question: "(Bài 4) Ví dụ nào sau đây là sự biến pháp lý?", options: ["Ký kết hợp đồng.", "Lập di chúc.", "Cái chết tự nhiên của một người làm phát sinh quan hệ thừa kế.", "Hành vi phạm tội."], answer: "C" },
+                { question: "(Bài 4) Sự biến pháp lý tuyệt đối là gì?", options: ["Tồn tại và diễn biến theo quy luật khách quan, không do ý chí chủ quan của con người (ví dụ: động đất, lũ quét).", "Có nguồn gốc do tác động gián tiếp của con người, nhưng diễn biến vượt khỏi khả năng kiểm soát.", "Hành vi do con người thực hiện có chủ đích.", "Quyết định của tòa án."], answer: "A" },
+                { question: "(Bài 4) Sự biến pháp lý tương đối là gì?", options: ["Hiện tượng tự nhiên không do con người tác động.", "Có nguồn gốc do tác động gián tiếp của con người, nhưng diễn biến vượt khỏi khả năng kiểm soát (ví dụ: nổ mìn gây sạt lở không kiểm soát được).", "Hành vi hợp pháp của con người.", "Thời hạn kết thúc."], answer: "B" },
+                { question: "(Bài 5) Mặt chủ quan của vi phạm pháp luật bao gồm những yếu tố nào?", options: ["Hành vi, hậu quả.", "Lỗi, động cơ, mục đích.", "Chủ thể, khách thể.", "Thời gian, địa điểm."], answer: "B" },
+                { question: "(Bài 5) Yếu tố nào trong mặt chủ quan là bắt buộc để truy cứu trách nhiệm pháp lý?", options: ["Động cơ vụ lợi.", "Mục đích rõ ràng.", "Lỗi (cố ý hoặc vô ý).", "Hậu quả nghiêm trọng."], answer: "C" },
+                { question: "(Bài 5) Chủ thể vi phạm pháp luật có thể là ai?", options: ["Chỉ là cá nhân.", "Chỉ là tổ chức.", "Cá nhân hoặc tổ chức có năng lực trách nhiệm pháp lý.", "Chỉ là cơ quan nhà nước."], answer: "C" },
+                { question: "(Bài 5) Khi xét đối với cá nhân vi phạm pháp luật, yếu tố nào cần được xem xét để xác định khả năng chịu trách nhiệm pháp lý?", options: ["Tình trạng tài sản.", "Độ tuổi và khả năng nhận thức, điều khiển hành vi.", "Địa vị trong xã hội.", "Nghề nghiệp."], answer: "B" },
+                { question: "(Bài 5) Nếu vào thời điểm hành vi vi phạm, người đó không có khả năng nhận thức hoặc điều khiển hành vi thì sao?", options: ["Vẫn phải chịu trách nhiệm pháp lý đầy đủ.", "Chỉ chịu trách nhiệm dân sự.", "Không thể áp đặt trách nhiệm pháp lý cho họ.", "Người giám hộ phải chịu trách nhiệm thay."], answer: "C" },
+                { question: "(Bài 5) Đối với tổ chức bất hợp pháp, trách nhiệm pháp lý được áp dụng như thế nào?", options: ["Áp dụng trách nhiệm pháp lý đối với tổ chức đó.", "Không áp dụng trách nhiệm pháp lý.", "Áp dụng trách nhiệm pháp lý đối với từng cá nhân tham gia tổ chức đó.", "Chỉ xử phạt hành chính tổ chức."], answer: "C" },
+                { question: "(Bài 5) Khách thể của vi phạm pháp luật là gì?", options: ["Người thực hiện hành vi vi phạm.", "Hậu quả thiệt hại về vật chất.", "Các quan hệ xã hội được pháp luật bảo vệ nhưng bị hành vi vi phạm xâm hại.", "Công cụ, phương tiện vi phạm."], answer: "C" },
+                { question: "(Bài 5) Nếu hành vi vi phạm gây thiệt hại cho các quan hệ xã hội nhưng các quan hệ này không được pháp luật bảo vệ thì sao?", options: ["Vẫn áp dụng trách nhiệm pháp lý đầy đủ.", "Chỉ áp dụng trách nhiệm dân sự.", "Không thể áp dụng trách nhiệm pháp lý.", "Áp dụng trách nhiệm đạo đức."], answer: "C" },
+                { question: "(Bài 5) Căn cứ vào tính chất nguy hại cho xã hội và loại chế tài dự kiến áp dụng, vi phạm pháp luật được phân thành mấy loại?", options: ["Hai loại.", "Ba loại.", "Bốn loại.", "Năm loại."], answer: "C" },
+                { question: "(Bài 5) Các loại vi phạm pháp luật bao gồm những gì?", options: ["Vi phạm nghiêm trọng, rất nghiêm trọng, đặc biệt nghiêm trọng.", "Vi phạm cố ý, vi phạm vô ý.", "Vi phạm hình sự, vi phạm hành chính, vi phạm dân sự, vi phạm kỷ luật.", "Vi phạm pháp luật nội dung, vi phạm pháp luật hình thức."], answer: "C" }
+            ],
+            "BỘ ĐỀ 9: TỔNG HỢP 4": [
+                { question: "(Bài 1) Hình thức nhà nước thể hiện ở ba khía cạnh nào?", options: ["Lập pháp, hành pháp, tư pháp.", "Đối nội, đối ngoại, kinh tế.", "Hình thức chính thể, hình thức cấu trúc nhà nước và chế độ chính trị.", "Chủ nô, phong kiến, tư sản, XHCN."], answer: "C" },
+                { question: "(Bài 1) Hình thức chính thể của nhà nước được xác định dựa vào yếu tố nào?", options: ["Cách thức tổ chức và phân bố quyền lực nhà nước theo lãnh thổ.", "Hệ thống các phương pháp thực hiện quyền lực nhà nước.", "Cách thức, trình tự thành lập ra các cơ quan quan trọng nhất của nhà nước và mối quan hệ giữa chúng.", "Bản chất giai cấp của nhà nước."], answer: "C" },
+                { question: "(Bài 1) Có hai hình thức chính thể chính là gì?", options: ["Đơn nhất và liên bang.", "Dân chủ và phản dân chủ.", "Quân chủ và cộng hòa.", "Tư sản và XHCN."], answer: "C" },
+                { question: "(Bài 1) Chính thể quân chủ là hình thức chính thể mà nguyên thủ quốc gia được chọn theo hình thức nào?", options: ["Bầu cử trực tiếp bởi nhân dân.", "Do nghị viện bầu ra.", "Thế tập dựa vào dòng dõi, huyết thống.", "Chỉ định bởi đảng cầm quyền."], answer: "C" },
+                { question: "(Bài 1) Hình thức chính thể mà quyền lực nhà nước được tập trung cao độ vào nguyên thủ quốc gia gọi là gì?", options: ["Quân chủ hạn chế.", "Quân chủ đại nghị.", "Quân chủ lập hiến.", "Quân chủ chuyên chế."], answer: "D" },
+                { question: "(Bài 1) Quân chủ chuyên chế là hình thức chính thể phổ biến ở các kiểu nhà nước nào?", options: ["Nhà nước tư sản và XHCN.", "Nhà nước chủ nô và nhà nước phong kiến.", "Nhà nước dân chủ hiện đại.", "Chỉ có ở nhà nước tư sản."], answer: "B" },
+                { question: "(Bài 1) Trong chính thể quân chủ hạn chế (quân chủ lập hiến), nguyên thủ quốc gia nắm giữ quyền hạn như thế nào?", options: ["Nắm giữ toàn bộ quyền lực lập pháp, hành pháp, tư pháp.", "Chỉ nắm giữ một số quyền hạn mang tính hình thức, biểu tượng.", "Đứng đầu chính phủ và quân đội.", "Có quyền phủ quyết mọi quyết định của nghị viện."], answer: "B" },
+                { question: "(Bài 1) Chính thể cộng hòa là hình thức chính thể mà nguyên thủ quốc gia và các cơ quan quyền lực quan trọng nhất được thành lập bằng thủ tục nào?", options: ["Thế tập.", "Bầu cử hoặc bầu dựa trên những tiêu chuẩn nhất định.", "Chỉ định bởi người tiền nhiệm.", "Đảo chính quân sự."], answer: "B" },
+                { question: "(Bài 1) Hình thức cấu trúc của Nhà nước là gì?", options: ["Cách thức thành lập nguyên thủ quốc gia.", "Cách thức tổ chức và phân bố quyền lực nhà nước theo lãnh thổ.", "Hệ thống các biện pháp thực hiện quyền lực nhà nước.", "Bản chất giai cấp của nhà nước."], answer: "B" },
+                { question: "(Bài 1) Có hai hình thức cấu trúc của Nhà nước điển hình là gì?", options: ["Quân chủ và cộng hòa.", "Dân chủ và phản dân chủ.", "Nhà nước đơn nhất và nhà nước liên bang.", "Tập quyền và phân quyền."], answer: "C" },
+                { question: "(Bài 2) Pháp luật phong kiến quy định về những hình phạt như thế nào?", options: ["Nhân đạo, giáo dục là chủ yếu.", "Chủ yếu là phạt tiền.", "Dã man, tàn bạo, làm nhục, hạ thấp con người.", "Không có hình phạt tử hình."], answer: "C" },
+                { question: "(Bài 2) Tính giai cấp của pháp luật tư sản được thể hiện như thế nào?", options: ["Một cách công khai, rõ ràng.", "Một cách kín đáo, tinh vi hơn.", "Không còn tồn tại.", "Chỉ thể hiện trong lĩnh vực chính trị."], answer: "B" },
+                { question: "(Bài 2) Pháp luật tư sản là công cụ bảo vệ điều gì?", options: ["Chế độ sở hữu toàn dân.", "Chế độ tư hữu về tư liệu sản xuất.", "Đặc quyền của giai cấp phong kiến.", "Lợi ích của giai cấp công nhân."], answer: "B" },
+                { question: "(Bài 2) Mặc dù có hạn chế, nội dung của pháp luật tư sản đã chứng minh điều gì so với các kiểu pháp luật trước?", options: ["Tính bảo thủ, lạc hậu.", "Tính tiến bộ.", "Tính chuyên quyền, độc đoán.", "Tính thần bí."], answer: "B" },
+                { question: "(Bài 2) Pháp luật tư sản có đặc điểm gì về kỹ thuật lập pháp?", options: ["Kỹ thuật lập pháp thấp, không rõ ràng.", "Chủ yếu dựa vào tập quán pháp.", "Tính đầy đủ, đồng bộ, có kỹ thuật lập pháp cao.", "Chỉ tồn tại dưới dạng tiền lệ pháp."], answer: "C" },
+                { question: "(Bài 2) Pháp luật XHCN mang ý chí của ai?", options: ["Giai cấp tư sản.", "Giai cấp công nhân và đông đảo nhân dân lao động (chiếm đa số trong xã hội).", "Giai cấp địa chủ.", "Tầng lớp trí thức."], answer: "B" },
+                { question: "(Bài 2) Mục đích của những quy định trong pháp luật XHCN là gì?", options: ["Bảo vệ chế độ tư hữu về tư liệu sản xuất.", "Hạn chế sự bóc lột, xóa bỏ chế độ tư hữu về tư liệu sản xuất (cơ bản), thực hiện công bằng xã hội.", "Duy trì đặc quyền, đặc lợi của giai cấp thống trị.", "Hợp pháp hóa sự chuyên quyền, tùy tiện."], answer: "B" },
+                { question: "(Bài 2) Hình thức pháp luật là gì?", options: ["Là nội dung ý chí nhà nước.", "Là phương thức tồn tại và cách thức biểu hiện ra bên ngoài của pháp luật, chứa đựng nội dung pháp luật.", "Là bản chất giai cấp và xã hội.", "Là chức năng điều chỉnh và bảo vệ."], answer: "B" },
+                { question: "(Bài 2) Pháp luật tồn tại dưới ba hình thức chủ yếu nào?", options: ["Hiến pháp, Luật, Nghị định.", "Quy phạm đạo đức, tôn giáo, pháp luật.", "Tập quán pháp, tiền lệ pháp và văn bản quy phạm pháp luật.", "Pháp luật chủ nô, phong kiến, tư sản."], answer: "C" },
+                { question: "(Bài 2) Hình thức pháp luật nào cổ điển nhất, xuất hiện sớm nhất trong lịch sử?", options: ["Văn bản quy phạm pháp luật.", "Tiền lệ pháp.", "Tập quán pháp.", "Án lệ pháp."], answer: "C" },
+                { question: "(Bài 3) Hiệu lực trở về trước (hồi tố) của văn bản quy phạm pháp luật là gì?", options: ["Văn bản được áp dụng đối với các quan hệ xã hội phát sinh sau thời điểm bắt đầu có hiệu lực.", "Văn bản được áp dụng đối với các quan hệ xã hội phát sinh trước thời điểm bắt đầu có hiệu lực.", "Văn bản hết hiệu lực áp dụng.", "Văn bản bị đình chỉ thi hành."], answer: "B" },
+                { question: "(Bài 3) Chỉ được quy định hiệu lực trở về trước trong trường hợp nào theo tài liệu?", options: ["Trong mọi trường hợp do cơ quan ban hành quyết định.", "Khi quy định trách nhiệm pháp lý mới nặng hơn.", "Trong trường hợp thật cần thiết để bảo đảm lợi ích chung của xã hội.", "Đối với văn bản của chính quyền địa phương."], answer: "C" },
+                { question: "(Bài 3) Không được quy định hiệu lực trở về trước đối với trường hợp nào theo tài liệu?", options: ["Quy định trách nhiệm pháp lý nhẹ hơn.", "Xóa bỏ một tội phạm.", "Quy định trách nhiệm pháp lý mới đối với hành vi mà vào thời điểm thực hiện pháp luật không quy định trách nhiệm pháp lý.", "Bảo đảm lợi ích chung của xã hội."], answer: "C" },
+                { question: "(Bài 3) Thành tố nào là một nhóm quy phạm pháp luật có đặc điểm chung giống nhau để điều chỉnh một nhóm quan hệ xã hội tương ứng?", options: ["Quy phạm pháp luật.", "Chế định pháp luật.", "Ngành luật.", "Hệ thống pháp luật."], answer: "B" },
+                { question: "(Bài 3) Quy phạm pháp luật điều chỉnh là loại quy phạm có nội dung như thế nào?", options: ["Xác định các biện pháp cưỡng chế.", "Xác định trình tự, thủ tục tố tụng.", "Trực tiếp điều chỉnh hành vi của con người và hoạt động của các tổ chức (quyền, nghĩa vụ, thẩm quyền).", "Đưa ra các khuyên nhủ, hướng dẫn."], answer: "C" },
+                { question: "(Bài 3) Ví dụ về Giả định giản đơn là gì?", options: ["Người mẹ nào do ảnh hưởng nặng nề của tư tưởng lạc hậu hoặc trong hoàn cảnh khách quan đặc biệt mà giết con do mình đẻ ra trong 07 ngày tuổi...", "Người nào vô ý làm chết người...", "Giao dịch dân sự được thể hiện bằng lời nói, bằng văn bản hoặc bằng hành vi cụ thể.", "Mọi người có nghĩa vụ nộp thuế theo luật định."], answer: "B" },
+                { question: "(Bài 3) Ví dụ về Giả định phức tạp là gì?", options: ["Người nào dùng vũ lực, đe dọa dùng vũ lực, lừa gạt...", "Người nào vô ý làm chết người...", "Người mẹ nào do ảnh hưởng nặng nề của tư tưởng lạc hậu hoặc trong hoàn cảnh khách quan đặc biệt mà giết con do mình đẻ ra trong 07 ngày tuổi...", "Khi việc kết hôn trái pháp luật bị hủy..."], answer: "C" },
+                { question: "(Bài 3) Ví dụ về \"Quy định dứt khoát\" là gì?", options: ["Giao dịch dân sự được thể hiện bằng lời nói, bằng văn bản hoặc bằng hành vi cụ thể.", "Khi việc kết hôn trái pháp luật bị hủy thì hai bên kết hôn phải chấm dứt quan hệ như vợ chồng.", "...thì bị phạt tù từ 05 năm đến 10 năm.", "Mọi người có nghĩa vụ nộp thuế theo luật định."], answer: "B" },
+                { question: "(Bài 3) Ví dụ về \"Quy định không dứt khoát\" là gì?", options: ["Khi việc kết hôn trái pháp luật bị hủy thì hai bên kết hôn phải chấm dứt quan hệ như vợ chồng.", "Giao dịch dân sự được thể hiện bằng lời nói, bằng văn bản hoặc bằng hành vi cụ thể.", "...thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 01 năm đến 05 năm.", "Người nào bắt cóc người khác làm con tin nhằm chiếm đoạt tài sản..."], answer: "B" },
+                { question: "(Bài 3) Trong một điều luật có thể có bao nhiêu quy phạm pháp luật?", options: ["Chỉ có duy nhất một quy phạm pháp luật.", "Chỉ có tối đa hai quy phạm pháp luật.", "Có thể có một hoặc nhiều quy phạm pháp luật (mỗi phần, mỗi khoản có thể là một quy phạm độc lập).", "Không có quy phạm pháp luật nào."], answer: "C" },
+                { question: "(Bài 4) Loại sự kiện pháp lý nào phản ánh ý chí của chủ thể, được thể hiện dưới dạng hành động hoặc không hành động?", options: ["Sự biến pháp lý.", "Hành vi pháp lý.", "Xử sự pháp lý.", "Thời hiệu."], answer: "B" },
+                { question: "(Bài 4) Xét về tính chất pháp lý, hành vi pháp lý được chia thành loại nào?", options: ["Hành vi hành động và không hành động.", "Hành vi pháp lý hợp pháp và hành vi pháp lý bất hợp pháp.", "Sự biến tuyệt đối và sự biến tương đối.", "Hành vi dân sự và hành vi hình sự."], answer: "B" },
+                { question: "(Bài 4) Ví dụ nào sau đây là hành vi pháp lý hợp pháp?", options: ["Hành vi phạm tội hình sự.", "Hành vi không cứu giúp người khác đang bị nguy hiểm tính mạng.", "Ký kết hợp đồng làm phát sinh quan hệ pháp luật hợp đồng.", "Hành vi gây ô nhiễm môi trường."], answer: "C" },
+                { question: "(Bài 4) Xử sự pháp lý là gì?", options: ["Những hiện tượng tự nhiên xảy ra ngoài ý chí con người.", "Hành vi do chủ thể thực hiện theo ý chí nhà làm luật, nhưng không trực tiếp làm phát sinh, thay đổi, chấm dứt quan hệ pháp luật từ chính hành vi đó.", "Hành vi phản ánh ý chí của chủ thể làm phát sinh ngay quan hệ pháp luật.", "Khoảng thời gian xác định."], answer: "B" },
+                { question: "(Bài 4) Ví dụ nào sau đây minh họa cho xử sự pháp lý?", options: ["Đăng ký kết hôn.", "Động đất gây thiệt hại.", "Người đào được tài sản bị chôn giấu thực hiện việc giao nộp cho cơ quan nhà nước thẩm quyền.", "Hết thời hạn thuê nhà."], answer: "C" },
+                { question: "(Bài 4) Thời hạn là gì?", options: ["Hiện tượng tự nhiên.", "Hành vi của con người.", "Khoảng thời gian xác định mà khi hết thời hạn đó, quan hệ pháp luật sẽ phát sinh, thay đổi, chấm dứt.", "Quyết định của cơ quan nhà nước."], answer: "C" },
+                { question: "(Bài 4) Thời hiệu là gì?", options: ["Thời hạn do luật định mà khi kết thúc, chủ thể được hưởng quyền pháp lý, chấm dứt nghĩa vụ pháp lý hoặc phát sinh các hệ quả pháp lý khác.", "Khoảng thời gian cụ thể ghi trong hợp đồng.", "Hiện tượng tự nhiên xảy ra theo chu kỳ.", "Hành vi của chủ thể thực hiện trong một khoảng thời gian."], answer: "A" },
+                { question: "(Bài 4) Ví dụ về xác lập quyền sở hữu theo thời hiệu là gì?", options: ["Mua bán tài sản.", "Được tặng cho tài sản.", "Người chiếm hữu tài sản ngay tình, liên tục, công khai trong thời gian luật định (10 năm với động sản, 30 năm với bất động sản).", "Thừa kế tài sản."], answer: "C" },
+                { question: "(Bài 4) Loại sự kiện pháp lý nào là các quyết định áp dụng pháp luật giải quyết yêu cầu, tranh chấp phát sinh của cơ quan có thẩm quyền?", options: ["Sự biến pháp lý.", "Hành vi pháp lý.", "Quyết định có hiệu lực của cơ quan nhà nước có thẩm quyền.", "Thời hạn."], answer: "C" },
+                { question: "(Bài 4) Ví dụ nào sau đây là quyết định có hiệu lực của cơ quan nhà nước có thẩm quyền làm phát sinh quan hệ pháp luật?", options: ["Cái chết của một người.", "Việc ký kết hợp đồng dân sự.", "Quyết định giao đất của cơ quan có thẩm quyền làm phát sinh quyền sử dụng đất.", "Việc phát hiện tài sản vô chủ."], answer: "C" },
+                { question: "(Bài 5) Loại vi phạm nào là hành vi nguy hại cho xã hội, trái pháp luật hành chính, có lỗi, xâm phạm trật tự nhà nước và xã hội, các quy tắc quản lý mà không phải là tội phạm hình sự?", options: ["Vi phạm hình sự.", "Vi phạm hành chính.", "Vi phạm dân sự.", "Vi phạm kỷ luật."], answer: "B" },
+                { question: "(Bài 5) Vi phạm dân sự là hành vi trái pháp luật, có lỗi, gây ra thiệt hại về mặt nào?", options: ["Chỉ về vật chất.", "Chỉ về tinh thần.", "Về vật chất hoặc tinh thần cho các chủ thể khác.", "Chỉ xâm hại trật tự quản lý nhà nước."], answer: "C" },
+                { question: "(Bài 5) Vi phạm kỷ luật là hành vi trái pháp luật (không thực hiện đúng kỷ luật lao động, học tập, công tác) do chủ thể nào thực hiện?", options: ["Mọi cá nhân trong xã hội.", "Tổ chức kinh tế.", "Cán bộ công chức nhà nước thi hành công vụ hoặc thực hiện nhiệm vụ trong cơ quan, đơn vị.", "Người nước ngoài."], answer: "C" },
+                { question: "(Bài 5) Chủ thể vi phạm kỷ luật phải gánh chịu chế tài gì?", options: ["Chế tài hình sự (hình phạt).", "Chế tài hành chính (phạt tiền, cảnh cáo).", "Chế tài kỷ luật (khiển trách, cảnh cáo, hạ bậc lương, buộc thôi việc...).", "Chỉ bồi thường thiệt hại dân sự."], answer: "C" },
+                { question: "(Bài 5) Trách nhiệm pháp lý là gì?", options: ["Là hành vi vi phạm pháp luật của chủ thể.", "Là việc nhà nước buộc chủ thể vi phạm pháp luật phải gánh chịu những hậu quả bất lợi, những biện pháp cưỡng chế nhà nước.", "Là trạng thái tâm lý của người vi phạm.", "Là nghĩa vụ đạo đức của công dân."], answer: "B" },
+                { question: "(Bài 5) Trách nhiệm pháp lý luôn gắn liền với yếu tố nào?", options: ["Các biện pháp giáo dục, thuyết phục.", "Các biện pháp cưỡng chế nhà nước được quy định trong phần chế tài.", "Dư luận xã hội.", "Trách nhiệm đạo đức."], answer: "B" },
+                { question: "(Bài 5) Trách nhiệm pháp lý luôn đi kèm với điều gì mà chủ thể phải gánh chịu?", options: ["Sự khen thưởng của nhà nước.", "Hậu quả pháp lý không thuận lợi (thiệt hại về tài sản, sức khỏe, tự do...).", "Sự ủng hộ của dư luận.", "Quyền lợi mới phát sinh."], answer: "B" },
+                { question: "(Bài 5) Trách nhiệm pháp lý xuất hiện khi nào?", options: ["Khi chủ thể thực hiện hành vi hợp pháp.", "Khi có vi phạm pháp luật hoặc khi xảy ra thiệt hại do các nguyên nhân khác mà pháp luật quy định.", "Khi nhà nước ban hành pháp luật mới.", "Khi chủ thể tham gia quan hệ xã hội."], answer: "B" },
+                { question: "(Bài 5) Căn cứ để truy cứu trách nhiệm pháp lý chính là gì?", options: ["Yêu cầu của người bị hại.", "Quyết định của cơ quan cấp trên.", "Hành vi vi phạm pháp luật.", "Dư luận xã hội."], answer: "C" },
+                { question: "(Bài 5) Thời hiệu truy cứu trách nhiệm pháp lý là gì?", options: ["Thời điểm thực hiện hành vi vi phạm.", "Thời hạn do pháp luật quy định mà sau khi hết hạn này, hành vi vi phạm sẽ không còn bị truy cứu trách nhiệm pháp lý.", "Thời gian giải quyết vụ án tại tòa án.", "Thời gian chấp hành hình phạt."], answer: "B" }
+            ],
+            "BỘ ĐỀ 10: TỔNG HỢP 5": [
+                { question: "(Bài 1) Đặc điểm của Nhà nước đơn nhất là gì?", options: ["Có nhiều hệ thống pháp luật song song tồn tại.", "Quyền lực nhà nước được phân chia giữa trung ương và các bang thành viên.", "Quyền lực nhà nước tập trung quyết định bởi các cơ quan nhà nước ở trung ương; chỉ có một hệ thống pháp luật thống nhất.", "Công dân có nhiều quốc tịch."], answer: "C" },
+                { question: "(Bài 1) Nhà nước liên bang được thành lập dựa trên cơ sở nào?", options: ["Sự áp đặt của một quốc gia mạnh lên các quốc gia yếu hơn.", "Sự liên kết, hợp nhất của nhiều thành viên (nhà nước, hoặc bang).", "Quyết định của Liên Hợp Quốc.", "Chế độ quân chủ chuyên chế."], answer: "B" },
+                { question: "(Bài 1) Trong nhà nước liên bang, các quốc gia thành viên có đặc điểm gì?", options: ["Hoàn toàn độc lập, có chủ quyền đầy đủ.", "Không có hệ thống pháp luật riêng.", "Không còn chủ quyền đầy đủ do đã chuyển giao một phần cho chính quyền liên bang.", "Chỉ là các đơn vị hành chính thông thường."], answer: "C" },
+                { question: "(Bài 1) Chế độ chính trị là thuật ngữ chỉ điều gì?", options: ["Cách thức tổ chức bộ máy nhà nước.", "Hình thức cấu trúc lãnh thổ.", "Hệ thống các nguyên tắc, phương thức, biện pháp thực hiện quyền lực nhà nước.", "Kiểu nhà nước trong lịch sử."], answer: "C" },
+                { question: "(Bài 1) Việc phân chia chế độ chính trị thường căn cứ vào yếu tố nào?", options: ["Mức độ phát triển kinh tế.", "Diện tích lãnh thổ và dân số.", "Mức độ Nhà nước đảm bảo cho người dân tham gia vào quá trình xây dựng và ban hành các quyết định quan trọng.", "Học thuyết tư tưởng chủ đạo."], answer: "C" },
+                { question: "(Bài 1) Có hai loại chế độ chính trị cơ bản là gì?", options: ["Quân chủ và cộng hòa.", "Đơn nhất và liên bang.", "Chế độ dân chủ và chế độ phản dân chủ.", "Tư sản và XHCN."], answer: "C" },
+                { question: "(Bài 1) Đặc điểm của Nhà nước dân chủ là gì?", options: ["Quyền lực tập trung vào một người hoặc một nhóm người.", "Sử dụng biện pháp, thủ đoạn tàn bạo để chống lại nhân dân.", "Khẳng định toàn bộ quyền lực thuộc về nhân dân, đảm bảo người dân tham gia vào quá trình quản lý nhà nước.", "Tồn tại phổ biến ở các nhà nước chủ nô và phong kiến."], answer: "C" },
+                { question: "(Bài 1) Chế độ phản dân chủ là chế độ mà nhà nước sử dụng quyền lực nhà nước phục vụ cho mục đích gì?", options: ["Bảo vệ quyền lợi của toàn dân.", "Phát triển kinh tế xã hội.", "Mục đích của lực lượng cầm quyền, chống lại sự phản kháng của nhân dân.", "Đảm bảo công bằng xã hội."], answer: "C" },
+                { question: "(Bài 1) Trong thời kỳ hiện đại, một số hình thức của chế độ chính trị phản dân chủ là gì?", options: ["Cộng hòa đại nghị.", "Quân chủ lập hiến.", "Nhà nước độc tài quân sự, phát xít, phân biệt chủng tộc.", "Nhà nước pháp quyền XHCN."], answer: "C" },
+                { question: "(Bài 1) Bộ máy nhà nước là gì?", options: ["Là một cơ quan quyền lực cao nhất.", "Là tổng thể các cơ quan nhà nước từ trung ương tới địa phương hợp thành hệ thống, hoạt động theo những nguyên tắc thống nhất.", "Là Chính phủ và các Bộ.", "Là Quốc hội và Tòa án."], answer: "B" },
+                { question: "(Bài 2) Tập quán pháp có hạn chế gì?", options: ["Được ban hành theo trình tự chặt chẽ.", "Rõ ràng, cụ thể.", "Hình thành tự phát, thiếu cơ sở khoa học, ít biến đổi, tính cục bộ, bảo thủ, khó thay đổi.", "Đáp ứng linh hoạt yêu cầu hiện đại."], answer: "C" },
+                { question: "(Bài 2) Tiền lệ pháp (án lệ pháp) là gì?", options: ["Văn bản do cơ quan nhà nước có thẩm quyền ban hành.", "Tập quán được nhà nước thừa nhận.", "Hình thức nhà nước thừa nhận một số quyết định của cơ quan có thẩm quyền (Tòa án) khi giải quyết vụ việc cụ thể làm khuôn mẫu cho các vụ việc tương tự.", "Các quy tắc đạo đức xã hội."], answer: "C" },
+                { question: "(Bài 2) Hình thức tiền lệ pháp (nếu không hình thành từ hoạt động lập pháp) có hạn chế gì?", options: ["Quá rõ ràng, cụ thể.", "Hình thành từ hoạt động lập pháp.", "Dễ tạo ra sự tùy tiện, không phù hợp với nguyên tắc pháp chế.", "Thay đổi quá nhanh chóng."], answer: "C" },
+                { question: "(Bài 2) Hình thức pháp luật nào được coi là tiến bộ nhất, được ưu tiên sử dụng chủ yếu trong xã hội hiện đại?", options: ["Tập quán pháp.", "Tiền lệ pháp.", "Văn bản quy phạm pháp luật.", "Tín điều tôn giáo."], answer: "C" },
+                { question: "(Bài 2) Văn bản quy phạm pháp luật có ưu điểm gì?", options: ["Hình thành chậm, có tính bảo thủ.", "Dễ dẫn đến việc tùy tiện áp dụng.", "Tính rõ ràng, cụ thể, đáp ứng kịp thời nhu cầu điều chỉnh các quan hệ xã hội, đảm bảo nguyên tắc pháp chế.", "Có tính cục bộ, địa phương."], answer: "C" },
+                { question: "(Bài 2) Hình thức pháp luật nào được sử dụng tại Việt Nam hiện nay chủ yếu?", options: ["Tập quán pháp.", "Tiền lệ pháp (Án lệ).", "Văn bản quy phạm pháp luật.", "Luật tục."], answer: "C" },
+                { question: "(Bài 2) Nội dung pháp luật là ý chí nhà nước được nâng lên thành các quy tắc xử sự mang tính gì?", options: ["Tự nguyện.", "Bắt buộc chung.", "Khuyến khích.", "Tùy nghi."], answer: "B" },
+                { question: "(Bài 2) Pháp luật là yếu tố quan trọng của kiến trúc thượng tầng chính trị pháp lý nên nó chịu sự quy định của các điều kiện nào?", options: ["Điều kiện tự nhiên.", "Điều kiện kinh tế - xã hội.", "Điều kiện văn hóa.", "Điều kiện lịch sử."], answer: "B" },
+                { question: "(Bài 2) Vai trò của pháp luật trong việc tạo lập các mối quan hệ đối ngoại là gì?", options: ["Là cơ sở để can thiệp vào nước khác.", "Tạo cơ sở, tạo niềm tin cho các quốc gia khác trong việc thiết lập mối quan hệ ngoại giao.", "Không có vai trò quan trọng.", "Chỉ áp dụng cho quan hệ song phương."], answer: "B" },
+                { question: "(Bài 2) C. Mác đã viết: “Không phải con người sinh ra cho pháp luật, mà pháp luật sinh ra vì...” ai?", options: ["Vì nhà nước.", "Vì giai cấp thống trị.", "Vì con người.", "Vì xã hội."], answer: "C" },
+                { question: "(Bài 3) Chủ thể nào ban hành Hiến pháp, Bộ luật, luật, nghị quyết?", options: ["Chính phủ.", "Chủ tịch nước.", "Quốc hội.", "Ủy ban thường vụ Quốc hội."], answer: "C" },
+                { question: "(Bài 3) Chủ thể nào ban hành Nghị định?", options: ["Quốc hội.", "Chính phủ.", "Thủ tướng Chính phủ.", "Bộ trưởng."], answer: "B" },
+                { question: "(Bài 3) Chủ thể nào ban hành Thông tư?", options: ["Chính phủ.", "Thủ tướng Chính phủ.", "Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Chánh án TANDTC, Viện trưởng VKSNDTC.", "Ủy ban nhân dân cấp tỉnh."], answer: "C" },
+                { question: "(Bài 3) Chủ thể nào ban hành Quyết định?", options: ["Quốc hội.", "Chính phủ.", "Chủ tịch nước, Thủ tướng Chính phủ, Tổng Kiểm toán nhà nước, UBND các cấp.", "Hội đồng nhân dân các cấp."], answer: "C" },
+                { question: "(Bài 3) Chủ thể nào ban hành Nghị quyết?", options: ["Chính phủ.", "Thủ tướng Chính phủ.", "Quốc hội, UBTV Quốc hội, HĐTP TAND tối cao, HĐND các cấp.", "Bộ trưởng."], answer: "C" },
+                { question: "(Bài 3) Văn bản quy phạm pháp luật của chính quyền địa phương ở đơn vị hành chính - kinh tế đặc biệt có thuộc hệ thống văn bản QPPL Việt Nam không?", options: ["Không.", "Có.", "Tùy trường hợp.", "Chỉ khi được Quốc hội cho phép."], answer: "B" },
+                { question: "(Bài 3) Cấp hành chính nào ban hành Nghị quyết của HĐND và Quyết định của UBND?", options: ["Chỉ cấp Trung ương.", "Chỉ cấp tỉnh.", "Cấp tỉnh, cấp huyện, cấp xã.", "Chỉ cấp huyện và xã."], answer: "C" },
+                { question: "(Bài 3) Quy phạm pháp luật là thành tố nhỏ nhất trong cấu trúc nào?", options: ["Hệ thống chính trị.", "Hệ thống pháp luật.", "Bộ máy nhà nước.", "Quan hệ pháp luật."], answer: "B" },
+                { question: "(Bài 3) Một nhóm quy phạm pháp luật điều chỉnh một nhóm quan hệ xã hội tương ứng được gọi là gì?", options: ["Ngành luật.", "Chế định pháp luật.", "Quy phạm pháp luật.", "Văn bản pháp luật."], answer: "B" },
+                { question: "(Bài 3) Tập hợp các chế định pháp luật có đặc tính chung điều chỉnh các quan hệ cùng loại trong một lĩnh vực nhất định gọi là gì?", options: ["Chế định pháp luật.", "Hệ thống pháp luật.", "Ngành luật.", "Quy phạm pháp luật."], answer: "C" },
+                { question: "(Bài 4) Hành vi pháp lý là sự kiện pháp lý phản ánh điều gì?", options: ["Quy luật tự nhiên.", "Ý chí của chủ thể (hành động hoặc không hành động).", "Quyết định hành chính.", "Thời gian xác định."], answer: "B" },
+                { question: "(Bài 4) Ví dụ về hành vi không hành động là gì?", options: ["Lập di chúc.", "Đăng ký đất đai.", "Việc không cứu giúp người khác đang bị nguy hiểm tính mạng (khi có điều kiện).", "Ký kết hợp đồng."], answer: "C" },
+                { question: "(Bài 4) Hành vi phạm tội hình sự là loại hành vi pháp lý nào?", options: ["Hợp pháp.", "Bất hợp pháp.", "Xử sự pháp lý.", "Sự biến pháp lý."], answer: "B" },
+                { question: "(Bài 4) Khoảng thời gian xác định mà khi hết thời gian đó, quan hệ pháp luật sẽ phát sinh, thay đổi, chấm dứt gọi là gì?", options: ["Thời hiệu.", "Thời hạn.", "Thời điểm.", "Thời kỳ."], answer: "B" },
+                { question: "(Bài 4) Thời hạn do luật định mà khi kết thúc sẽ phát sinh hệ quả pháp lý (hưởng quyền, miễn trừ trách nhiệm...) gọi là gì?", options: ["Thời hạn.", "Thời hiệu.", "Thời gian.", "Thời vụ."], answer: "B" },
+                { question: "(Bài 4) Quyết định ly hôn có hiệu lực của Tòa án là loại sự kiện pháp lý nào?", options: ["Sự biến pháp lý.", "Hành vi pháp lý.", "Quyết định có hiệu lực của cơ quan nhà nước có thẩm quyền.", "Thời hạn."], answer: "C" },
+                { question: "(Bài 4) Trong quan hệ pháp luật về hợp đồng, những \"cái\" mà chủ thể muốn đạt trực tiếp là gì?", options: ["Tài sản.", "Hành vi.", "Giá trị nhân thân.", "Giá trị tinh thần."], answer: "B" },
+                { question: "(Bài 4) Trong quan hệ pháp luật sở hữu, những \"cái\" mà chủ thể muốn đạt trực tiếp là gì?", options: ["Hành vi.", "Tài sản.", "Giá trị tinh thần.", "Lợi ích công cộng."], answer: "B" },
+                { question: "(Bài 4) Trong quan hệ pháp luật nhân thân (danh dự, nhân phẩm, uy tín), những \"cái\" mà chủ thể muốn đạt trực tiếp là gì?", options: ["Tài sản.", "Hành vi.", "Giá trị nhân thân.", "Lợi ích vật chất."], answer: "C" },
+                { question: "(Bài 4) Cá nhân là công dân Việt Nam có quyền tự do cư trú ở Việt Nam, còn cá nhân là người nước ngoài thì sao?", options: ["Cũng được hưởng quyền này hoàn toàn giống như công dân Việt Nam.", "Hoàn toàn không được hưởng quyền này.", "Cũng được hưởng quyền này, nhưng không hoàn toàn giống như công dân Việt Nam.", "Chỉ được hưởng nếu có sự bảo lãnh."], answer: "C" },
+                { question: "(Bài 5) Loại vi phạm nào là hành vi nguy hại cho xã hội, trái pháp luật, có lỗi, gây thiệt hại về vật chất hoặc tinh thần và phải bồi thường thiệt hại?", options: ["Vi phạm hình sự.", "Vi phạm hành chính.", "Vi phạm dân sự.", "Vi phạm kỷ luật."], answer: "C" },
+                { question: "(Bài 5) Loại vi phạm nào do cán bộ công chức nhà nước thực hiện khi thi hành công vụ, vi phạm kỷ luật lao động, công tác?", options: ["Vi phạm hình sự.", "Vi phạm hành chính.", "Vi phạm dân sự.", "Vi phạm kỷ luật."], answer: "D" },
+                { question: "(Bài 5) Một số loại vi phạm pháp luật nghiêm trọng như tội xâm phạm an ninh quốc gia, tội phá hoại hòa bình có thể bị giới hạn bởi thời hiệu truy cứu trách nhiệm pháp lý không?", options: ["Có, thời hiệu là 20 năm.", "Có, thời hiệu là 30 năm.", "Có thể không bị giới hạn (không áp dụng thời hiệu).", "Tùy thuộc vào quyết định của Tòa án."], answer: "C" },
+                { question: "(Bài 5) Căn cứ vào tính chất của các biện pháp xử lý, cơ quan xử lý, đối tượng bị áp dụng, có các loại trách nhiệm pháp lý nào?", options: ["Trách nhiệm cá nhân và trách nhiệm tập thể.", "Trách nhiệm vật chất và trách nhiệm tinh thần.", "Trách nhiệm hình sự, trách nhiệm hành chính, trách nhiệm dân sự, trách nhiệm kỷ luật.", "Trách nhiệm trong nước và trách nhiệm quốc tế."], answer: "C" },
+                { question: "(Bài 5) Loại trách nhiệm pháp lý nào là hậu quả pháp lý bất lợi của việc thực hiện hành vi phạm tội, do Tòa án áp dụng?", options: ["Trách nhiệm hành chính.", "Trách nhiệm dân sự.", "Trách nhiệm kỷ luật.", "Trách nhiệm hình sự."], answer: "D" },
+                { question: "(Bài 5) Biện pháp cưỡng chế nghiêm khắc nhất (các loại hình phạt trong Bộ luật Hình sự) thuộc loại trách nhiệm pháp lý nào?", options: ["Trách nhiệm hành chính.", "Trách nhiệm hình sự.", "Trách nhiệm dân sự.", "Trách nhiệm kỷ luật."], answer: "B" },
+                { question: "(Bài 5) Loại trách nhiệm pháp lý nào do các cơ quan quản lý nhà nước áp dụng đối với cá nhân hoặc tổ chức vi phạm pháp luật hành chính?", options: ["Trách nhiệm hình sự.", "Trách nhiệm dân sự.", "Trách nhiệm hành chính.", "Trách nhiệm kỷ luật."], answer: "C" },
+                { question: "(Bài 5) Loại trách nhiệm pháp lý nào buộc chủ thể vi phạm gây thiệt hại phải bồi thường thiệt hại nhằm khôi phục, khắc phục hậu quả vật chất, tinh thần cho người bị vi phạm?", options: ["Trách nhiệm hình sự.", "Trách nhiệm hành chính.", "Trách nhiệm dân sự.", "Trách nhiệm kỷ luật."], answer: "C" },
+                { question: "(Bài 5) Loại trách nhiệm pháp lý nào do thủ trưởng cơ quan nhà nước áp dụng đối với chủ thể vi phạm kỷ luật lao động, vi phạm các quy tắc và nghĩa vụ trong hoạt động?", options: ["Trách nhiệm hình sự.", "Trách nhiệm hành chính.", "Trách nhiệm dân sự.", "Trách nhiệm kỷ luật."], answer: "D" },
+                { question: "(Bài 5) Ví dụ: A thường xuyên đi làm muộn và không hoàn thành công việc, bị Ban giám đốc quyết định giảm lương và ghi nhận vào hồ sơ kỷ luật. Đây là loại trách nhiệm pháp lý nào?", options: ["Trách nhiệm hình sự.", "Trách nhiệm hành chính.", "Trách nhiệm dân sự.", "Trách nhiệm kỷ luật."], answer: "D" }
+            ]
+        };
+
+        const quizSelect = document.getElementById('quiz-select');
+        const startBtn = document.getElementById('start-btn');
+        const setupContainer = document.getElementById('setup-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const quizTitle = document.getElementById('quiz-title');
+        const questionsList = document.getElementById('questions-list');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultsContainer = document.getElementById('results-container');
+
+        let currentQuizData = [];
+        let userAnswers = {};
+        let quizSubmitted = false;
+
+        // 1. Khởi tạo danh sách bộ đề
+        function initializeQuiz() {
+            Object.keys(quizData).forEach(key => {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = key;
+                quizSelect.appendChild(option);
+            });
+        }
+
+        // 2. Bắt đầu làm bài
+        startBtn.addEventListener('click', () => {
+            const selectedQuizKey = quizSelect.value;
+            if (selectedQuizKey && quizData[selectedQuizKey]) {
+                currentQuizData = quizData[selectedQuizKey];
+                userAnswers = {};
+                quizSubmitted = false;
+                renderQuiz(selectedQuizKey);
+                // setupContainer.style.display = 'none'; // Không ẩn phần setup để dễ dàng chọn lại đề
+                quizContainer.style.display = 'block';
+                resultsContainer.style.display = 'none';
+                submitBtn.style.display = 'block';
+                // Cuộn trang lên đầu phần câu hỏi
+                quizContainer.scrollIntoView({behavior: 'smooth'});
+            } else {
+                alert("Bộ đề không khả dụng hoặc chưa được chọn.");
+            }
+        });
+
+        // 3. Hiển thị câu hỏi
+        function renderQuiz(title) {
+            quizTitle.textContent = `Đang làm: ${title}`;
+            questionsList.innerHTML = '';
+            currentQuizData.forEach((item, index) => {
+                const questionBlock = document.createElement('div');
+                questionBlock.classList.add('question-block');
+                questionBlock.id = `question-${index}`;
+
+                const questionText = document.createElement('div');
+                questionText.classList.add('question');
+                questionText.textContent = `Câu ${index + 1}: ${item.question}`;
+                questionBlock.appendChild(questionText);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.classList.add('options');
+
+                const optionLabels = ['A', 'B', 'C', 'D'];
+                item.options.forEach((option, i) => {
+                    const label = document.createElement('label');
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `q${index}`;
+                    radio.value = optionLabels[i];
+                    radio.addEventListener('change', (e) => {
+                        userAnswers[index] = e.target.value;
+                    });
+                    label.appendChild(radio);
+                    label.appendChild(document.createTextNode(`${optionLabels[i]}. ${option}`));
+                    optionsDiv.appendChild(label);
+                });
+
+                questionBlock.appendChild(optionsDiv);
+                questionsList.appendChild(questionBlock);
+            });
+        }
+
+        // 4. Nộp bài và chấm điểm
+        submitBtn.addEventListener('click', () => {
+            if (quizSubmitted) return;
+
+            // Kiểm tra xem người dùng đã trả lời hết chưa (tùy chọn)
+            const unanswered = currentQuizData.length - Object.keys(userAnswers).length;
+            let confirmationMessage = "Bạn có chắc chắn muốn nộp bài không?";
+            if (unanswered > 0) {
+                confirmationMessage = `Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`;
+            }
+
+            if (!confirm(confirmationMessage)) {
+                return;
+            }
+
+            quizSubmitted = true;
+            let score = 0;
+            const totalQuestions = currentQuizData.length;
+
+            currentQuizData.forEach((item, index) => {
+                const questionBlock = document.getElementById(`question-${index}`);
+                const options = questionBlock.querySelectorAll('.options label');
+                const userAnswer = userAnswers[index];
+                const correctAnswer = item.answer;
+
+                options.forEach(label => {
+                    const radio = label.querySelector('input');
+                    radio.disabled = true; // Vô hiệu hóa lựa chọn sau khi nộp
+
+                    // Đánh dấu đáp án đúng (luôn luôn)
+                    if (radio.value === correctAnswer) {
+                        label.classList.add('correct');
+                    }
+
+                    // Kiểm tra lựa chọn của người dùng
+                    if (radio.value === userAnswer) {
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                        } else {
+                            label.classList.add('incorrect');
+                        }
+                    }
+                });
+
+                // Hiển thị đáp án đúng nếu người dùng chọn sai hoặc không chọn
+                if (userAnswer !== correctAnswer) {
+                    const correctAnswerIndicator = document.createElement('div');
+                    correctAnswerIndicator.classList.add('correct-answer-indicator');
+                    
+                    // Tìm nội dung của đáp án đúng
+                    const correctOptionIndex = ['A', 'B', 'C', 'D'].indexOf(correctAnswer);
+                    const correctOptionText = item.options[correctOptionIndex];
+                    
+                    correctAnswerIndicator.textContent = `Đáp án đúng: ${correctAnswer}. ${correctOptionText}`;
+                    questionBlock.appendChild(correctAnswerIndicator);
+                }
+            });
+
+            displayResults(score, totalQuestions);
+            submitBtn.style.display = 'none';
+            // Cuộn lên phần kết quả
+            resultsContainer.scrollIntoView({behavior: 'smooth'});
+        });
+
+        // 5. Hiển thị kết quả
+        function displayResults(score, total) {
+            const percentage = (score / total * 100).toFixed(2);
+            const scoreOutOf10 = (score / total * 10).toFixed(2);
+            resultsContainer.innerHTML = `<h2>Kết quả của bạn</h2>
+                                          <p>Bộ đề: ${quizTitle.textContent.replace('Đang làm: ', '')}</p>
+                                          <p>Bạn đã trả lời đúng: <strong>${score} / ${total}</strong> câu.</p>
+                                          <p>Tỷ lệ đúng: <strong>${percentage}%</strong> (Điểm: ${scoreOutOf10}/10).</p>
+                                          <p>Vui lòng xem lại các câu hỏi bên dưới để biết đáp án chi tiết.</p>`;
+            resultsContainer.style.display = 'block';
+            
+            // Đổi màu nền kết quả dựa trên điểm số
+            if (percentage >= 50) {
+                resultsContainer.style.backgroundColor = '#d4edda';
+                resultsContainer.style.color = '#155724';
+                resultsContainer.style.borderColor = '#c3e6cb';
+            } else {
+                resultsContainer.style.backgroundColor = '#f8d7da';
+                resultsContainer.style.color = '#721c24';
+                resultsContainer.style.borderColor = '#f5c6cb';
+            }
+        }
+
+        // Khởi chạy ứng dụng
+        initializeQuiz();
+    </script>
+</body>
+</html>
